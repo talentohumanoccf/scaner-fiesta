@@ -175,10 +175,21 @@
     /* Escáner QR */
     #reader {
       width: 100%;
-      border-radius: 14px;
+      max-width: 320px;
+      margin: 0 auto;
+      border-radius: 16px;
       overflow: hidden;
-      border: 2px solid rgba(243, 217, 139, 0.45);
+      border: 2px solid rgba(243, 217, 139, 0.5);
       background: #050c18;
+      position: relative;
+    }
+    #reader video {
+      width: 100% !important;
+      height: auto !important;
+      display: block;
+      margin: 0 auto;
+      object-fit: cover;
+      border-radius: 14px;
     }
     #reader button {
       background: #173461 !important;
@@ -250,7 +261,7 @@
   <div id="toast" class="toast-box hidden"></div>
 
   <!-- Overlay de carga global -->
-  <div id="globalLoader" class="hidden fixed inset-0 z-80 bg-slate-950/70 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
+  <div id="globalLoader" style="z-index: 80;" class="hidden fixed inset-0 z-[80] bg-slate-950/70 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
     <div class="spinner"></div>
     <p id="loaderText" class="text-sm text-amber-200 font-medium tracking-wide">Cargando...</p>
   </div>
@@ -887,8 +898,12 @@
             </button>
           </div>
 
-          <div id="reader" class="min-h-[160px] flex items-center justify-center text-xs text-slate-400 p-3 text-center">
-            Toca «📷 Activar Cámara en Vivo» o «📸 Escanear con Foto» para leer un Pase VIP.
+          <div class="w-full flex justify-center">
+            <div id="reader">
+              <div class="min-h-[180px] flex items-center justify-center text-xs text-slate-400 p-4 text-center">
+                Toca «📷 Activar Cámara en Vivo» o «📸 Escanear con Foto» para leer un Pase VIP.
+              </div>
+            </div>
           </div>
           <div id="qr-file-helper" class="hidden"></div>
 
@@ -915,17 +930,6 @@
 
           <div id="scan-status-bar" class="rounded-xl bg-slate-900/90 border border-white/10 p-3 text-center text-xs text-slate-200">
             Modo <strong>INGRESO</strong> activo. Listo para escanear.
-          </div>
-
-          <!-- Últimos escaneos de la sesión -->
-          <div class="bg-white/5 rounded-xl p-3 border border-white/10">
-            <div class="flex justify-between text-[11px] text-amber-200/80 font-bold mb-1.5">
-              <span>Últimos registros en este dispositivo</span>
-              <span>Sesión: <strong id="local-scan-count">0</strong></span>
-            </div>
-            <div id="recent-scans-list" class="space-y-1 text-xs text-slate-300 max-h-28 overflow-y-auto">
-              <p class="text-slate-500 italic">Sin escaneos todavía.</p>
-            </div>
           </div>
         </div>
 
@@ -987,7 +991,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL INFORMATIVO (VESTUARIO / AGENDA / TRANSPORTE / HABEAS DATA)     -->
   <!-- ===================================================================== -->
-  <div id="infoModal" class="hidden fixed inset-0 z-60 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeInfoModal();">
+  <div id="infoModal" style="z-index: 60;" class="hidden fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeInfoModal();">
     <div class="pearl-card w-full max-w-md rounded-3xl overflow-hidden fade-in max-h-[85vh] flex flex-col">
       <div class="bg-[#0a182e] px-5 py-4 flex items-center justify-between text-white">
         <h3 id="infoModalTitle" class="font-gala text-2xl font-bold text-amber-300">Información</h3>
@@ -1977,7 +1981,9 @@
       const ctrl = document.getElementById("camera-controls-active");
       if (ctrl) ctrl.classList.add("hidden");
       const readerEl = document.getElementById("reader");
-      if (readerEl) readerEl.innerHTML = "Toca «📷 Activar Cámara en Vivo» o «📸 Escanear con Foto» para leer un Pase VIP.";
+      if (readerEl) {
+        readerEl.innerHTML = '<div class="min-h-[180px] flex items-center justify-center text-xs text-slate-400 p-4 text-center">Toca «📷 Activar Cámara en Vivo» o «📸 Escanear con Foto» para leer un Pase VIP.</div>';
+      }
     }
 
     /**
@@ -2061,25 +2067,11 @@
         res.message
       );
 
-      // Actualizar contadores e historial local
-      if (ok) {
-        APP.localScanCount++;
-        document.getElementById("local-scan-count").textContent = APP.localScanCount;
-        if (res.tipo === "INGRESO") {
-          const liveEl = document.getElementById("staff-live-in");
-          liveEl.textContent = parseInt(liveEl.textContent || "0", 10) + 1;
-        }
+      // Actualizar contador en vivo de ingresos
+      if (ok && res.tipo === "INGRESO") {
+        const liveEl = document.getElementById("staff-live-in");
+        liveEl.textContent = parseInt(liveEl.textContent || "0", 10) + 1;
       }
-
-      APP.recentScans.unshift({
-        ok,
-        isDup,
-        name: res.colaborador ? res.colaborador.nombre : "Código",
-        msg: res.message,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      });
-      APP.recentScans = APP.recentScans.slice(0, 6);
-      renderRecentScans();
 
       clearTimeout(APP.flashTimeout);
       APP.flashTimeout = setTimeout(() => {
@@ -2111,17 +2103,6 @@
         try { APP.scanner.resume(); } catch (_) {}
       }
       document.getElementById("scan-status-bar").innerHTML = `Listo para el siguiente escaneo (<strong>${APP.scanMode}</strong>).`;
-    }
-
-    function renderRecentScans() {
-      const box = document.getElementById("recent-scans-list");
-      box.innerHTML = APP.recentScans.map(s => {
-        const dot = s.ok ? "text-emerald-400" : (s.isDup ? "text-amber-300" : "text-red-400");
-        return `<div class="flex items-center justify-between gap-2 border-b border-white/5 pb-1">
-          <span class="truncate"><strong class="${dot}">${s.ok ? "✓" : "!"}</strong> ${escapeHtml(s.name)}</span>
-          <span class="text-[10px] text-slate-400 shrink-0">${s.time}</span>
-        </div>`;
-      }).join("");
     }
 
     // Búsqueda Manual (Plan B)
