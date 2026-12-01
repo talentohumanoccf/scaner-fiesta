@@ -1,0 +1,2705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Fiesta Blanca 2026 · Comfamiliar Risaralda</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-950: #06101f;
+      --navy-900: #0a182e;
+      --navy-800: #13294b;
+      --gold-400: #f3d98b;
+      --gold-500: #d4af37;
+      --gold-600: #b08a24;
+      --pearl: #fdfbf7;
+      --ivory-border: #e6dac3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 18% 12%, rgba(243, 217, 139, 0.16) 0%, transparent 32%),
+                  radial-gradient(circle at 82% 16%, rgba(243, 217, 139, 0.14) 0%, transparent 28%),
+                  radial-gradient(circle at 50% 0%, #16335e 0%, #0a182e 48%, #06101f 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .font-gala {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Guirnaldas sutiles de luces cálidas en la parte superior */
+    .fairy-lights {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 220px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.85;
+    }
+    .bokeh {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 245, 214, 0.95) 0%, rgba(243, 217, 139, 0.35) 45%, transparent 72%);
+      animation: twinkle 4.5s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Tarjeta Gala Fiesta Blanca (Perla Luminosa) */
+    .pearl-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(252, 249, 242, 0.97) 100%);
+      color: #0f172a;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow: 0 24px 60px rgba(3, 10, 22, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.65) inset;
+    }
+
+    .navy-glass {
+      background: rgba(10, 24, 46, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 217, 139, 0.25);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-gala-primary {
+      background: linear-gradient(135deg, #0a182e 0%, #173461 100%);
+      color: #f9e7b2;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 8px 20px rgba(10, 24, 46, 0.25);
+      transition: all 0.22s ease;
+    }
+    .btn-gala-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(10, 24, 46, 0.35), 0 0 0 2px rgba(212, 175, 55, 0.3);
+      background: linear-gradient(135deg, #102546 0%, #1d4178 100%);
+    }
+    .btn-gala-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-gala-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #f3d98b 50%, #c69c2b 100%);
+      color: #0a182e;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.32);
+      transition: all 0.22s ease;
+    }
+    .btn-gala-gold:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-gala-outline {
+      background: #ffffff;
+      color: #0f2442;
+      border: 1.5px solid #d4af37;
+      transition: all 0.2s ease;
+    }
+    .btn-gala-outline:hover {
+      background: #fdf8eb;
+      transform: translateY(-1px);
+    }
+
+    .input-gala {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border-radius: 0.75rem;
+      background: #ffffff;
+      border: 1.5px solid #dbe2ec;
+      color: #0f172a;
+      font-size: 0.98rem;
+      transition: all 0.2s ease;
+    }
+    .input-gala:focus {
+      outline: none;
+      border-color: #c59b27;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+
+    /* Troquelado elegante del Pase VIP */
+    .ticket-divider {
+      position: relative;
+      border-top: 2px dashed #e2d5b8;
+    }
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: "";
+      position: absolute;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0d1f3a;
+    }
+    .ticket-divider::before { left: -26px; }
+    .ticket-divider::after { right: -26px; }
+
+    /* Animaciones */
+    .fade-in { animation: fadeIn 0.32s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid rgba(212, 175, 55, 0.25);
+      border-top-color: #d4af37;
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Escáner QR */
+    #reader {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(243, 217, 139, 0.45);
+      background: #050c18;
+    }
+    #reader button {
+      background: #173461 !important;
+      color: #f9e7b2 !important;
+      border: 1px solid #d4af37 !important;
+      border-radius: 8px !important;
+      padding: 6px 12px !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      margin: 4px !important;
+    }
+
+    /* Flash pantalla completa del Escáner Modo Concierto */
+    .flash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      animation: popIn 0.18s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Confetti canvas para Rifas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 85;
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      max-width: 92vw;
+      width: 420px;
+    }
+  </style>
+</head>
+
+<body class="flex flex-col items-center justify-between px-3 py-6 sm:py-10 relative">
+
+  <!-- Guirnaldas bokeh decorativas -->
+  <div class="fairy-lights" aria-hidden="true">
+    <div class="bokeh" style="width:14px;height:14px;top:24px;left:8%;animation-delay:0s;"></div>
+    <div class="bokeh" style="width:20px;height:20px;top:48px;left:18%;animation-delay:0.8s;"></div>
+    <div class="bokeh" style="width:12px;height:12px;top:18px;left:32%;animation-delay:1.6s;"></div>
+    <div class="bokeh" style="width:22px;height:22px;top:62px;left:46%;animation-delay:0.4s;"></div>
+    <div class="bokeh" style="width:15px;height:15px;top:28px;left:64%;animation-delay:2.1s;"></div>
+    <div class="bokeh" style="width:18px;height:18px;top:52px;left:78%;animation-delay:1.1s;"></div>
+    <div class="bokeh" style="width:13px;height:13px;top:22px;left:91%;animation-delay:2.7s;"></div>
+  </div>
+
+  <!-- Canvas de confeti para el sorteo -->
+  <canvas id="confettiCanvas" class="hidden"></canvas>
+
+  <!-- Toast global -->
+  <div id="toast" class="toast-box hidden"></div>
+
+  <!-- Overlay de carga global -->
+  <div id="globalLoader" class="hidden fixed inset-0 z-80 bg-slate-950/70 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
+    <div class="spinner"></div>
+    <p id="loaderText" class="text-sm text-amber-200 font-medium tracking-wide">Cargando...</p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEDOR PRINCIPAL COLABORADOR (TARJETA GALA FIESTA BLANCA)         -->
+  <!-- ===================================================================== -->
+  <main id="mainContainer" class="relative z-10 w-full max-w-md my-auto">
+
+    <!-- Cabecera Institucional sobre la tarjeta -->
+    <div class="text-center mb-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-amber-300/35 backdrop-blur-sm mb-2">
+        <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+        <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-amber-200">Comfamiliar Risaralda</span>
+      </div>
+      <h1 class="font-gala text-4xl sm:text-5xl font-bold text-white tracking-wide leading-none drop-shadow">
+        Fiesta Blanca <span class="text-amber-300">2026</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-blue-100/85 mt-1.5 font-medium">
+        Viernes 18 de diciembre · Expofuturo Pabellón · 5:00 p. m.
+      </p>
+    </div>
+
+    <!-- Tarjeta Perla Principal -->
+    <div class="pearl-card rounded-3xl overflow-hidden relative">
+      <!-- Borde superior dorado -->
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#0a182e] via-[#d4af37] to-[#0a182e]"></div>
+
+      <div class="p-6 sm:p-7">
+
+        <!-- =============================================================== -->
+        <!-- VISTA 1: LANDING                                                -->
+        <!-- =============================================================== -->
+        <section id="view-landing" class="fade-in space-y-5">
+          <div class="text-center">
+            <span class="inline-block text-[11px] font-bold tracking-[0.18em] uppercase text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+              ✨ ¡Incondicionales con Risaralda! ✨
+            </span>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Celebremos juntos un año de unión, logros y alegría en nuestra gran noche de <strong>Fiesta Blanca</strong>.
+            </p>
+          </div>
+
+          <!-- Cuenta regresiva al 18 de diciembre 2026 -->
+          <div class="rounded-2xl bg-[#0a182e] text-white p-4 border border-amber-400/35">
+            <p class="text-[10px] uppercase tracking-[0.22em] text-amber-300 text-center font-semibold mb-2.5">
+              Faltan para nuestra gran noche
+            </p>
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="bg-white/10 rounded-xl py-2">
+                <div id="cd-days" class="text-xl sm:text-2xl font-extrabold text-white">--</div>
+                <div class="text-[10px] uppercase text-amber-200/80">Días</div>
+              </div>
+              <div class="bg-white/10 rounded-xl py-2">
+                <div id="cd-hours" class="text-xl sm:text-2xl font-extrabold text-white">--</div>
+                <div class="text-[10px] uppercase text-amber-200/80">Horas</div>
+              </div>
+              <div class="bg-white/10 rounded-xl py-2">
+                <div id="cd-mins" class="text-xl sm:text-2xl font-extrabold text-white">--</div>
+                <div class="text-[10px] uppercase text-amber-200/80">Min</div>
+              </div>
+              <div class="bg-white/10 rounded-xl py-2">
+                <div id="cd-secs" class="text-xl sm:text-2xl font-extrabold text-amber-300">--</div>
+                <div class="text-[10px] uppercase text-amber-200/80">Seg</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alerta de plazo -->
+          <div id="deadline-banner" class="flex items-center justify-center gap-2 text-xs text-slate-600 bg-amber-50/70 border border-amber-200/70 rounded-xl py-2 px-3">
+            <span>🗓️</span>
+            <span>Inscripciones abiertas hasta el <strong>10 de diciembre de 2026</strong></span>
+          </div>
+
+          <!-- Botones principales -->
+          <div class="space-y-3 pt-1">
+            <button id="btn-register-landing" onclick="startRegistrationFlow()"
+              class="w-full py-3.5 px-5 rounded-xl btn-gala-primary font-bold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2">
+              <span>✨ Inscribirme a Fiesta Blanca 2026</span>
+            </button>
+
+            <button onclick="showView('view-login')"
+              class="w-full py-3.5 px-5 rounded-xl btn-gala-outline font-bold text-sm sm:text-base flex items-center justify-center gap-2">
+              <span>🎟️ Ver o Descargar mi Pase VIP</span>
+            </button>
+          </div>
+
+          <!-- Pills de información útil -->
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/80">
+            <button onclick="openInfoModal('vestuario')"
+              class="py-2.5 px-2 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-center transition">
+              <div class="text-lg">🤍</div>
+              <div class="text-[11px] font-semibold text-slate-700 leading-tight mt-0.5">Código Vestuario</div>
+            </button>
+            <button onclick="openInfoModal('agenda')"
+              class="py-2.5 px-2 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-center transition">
+              <div class="text-lg">🎶</div>
+              <div class="text-[11px] font-semibold text-slate-700 leading-tight mt-0.5">Agenda Noche</div>
+            </button>
+            <button onclick="openInfoModal('transporte')"
+              class="py-2.5 px-2 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-center transition">
+              <div class="text-lg">🚌</div>
+              <div class="text-[11px] font-semibold text-slate-700 leading-tight mt-0.5">Buses y Mapa</div>
+            </button>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VISTA 2: REGISTRO EN 2 PASOS + HABEAS DATA                      -->
+        <!-- =============================================================== -->
+        <section id="view-register" class="hidden fade-in space-y-4">
+          <div class="flex items-center justify-between">
+            <button onclick="showView('view-landing')" class="text-xs font-semibold text-slate-500 hover:text-slate-800 flex items-center gap-1">
+              ← Volver
+            </button>
+            <span id="reg-step-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+              Paso 1 de 2
+            </span>
+          </div>
+
+          <!-- PASO 1: Validar Cédula -->
+          <div id="reg-step-1" class="space-y-4">
+            <div>
+              <h2 class="font-gala text-2xl font-bold text-[#0a182e]">Valida tu identidad</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Ingresa tu número de cédula (sin puntos ni espacios) para confirmar que haces parte de la familia Comfamiliar.</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Cédula de Ciudadanía</label>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" id="reg-cedula" placeholder="Ej. 1088123456"
+                class="input-gala text-lg font-semibold tracking-wide"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();validarPaso1();}">
+            </div>
+
+            <div id="reg-already-box" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-4 text-center space-y-2.5 fade-in">
+              <p class="text-sm font-bold text-amber-950" id="reg-already-msg"></p>
+              <button onclick="irALoginConCedula()" class="w-full py-2.5 px-4 rounded-xl btn-gala-primary text-xs font-bold">
+                🎟️ Ir a ver mi Pase VIP
+              </button>
+            </div>
+
+            <button onclick="validarPaso1()" class="w-full py-3.5 rounded-xl btn-gala-primary font-bold text-sm tracking-wide">
+              Continuar →
+            </button>
+          </div>
+
+          <!-- PASO 2: Saludo Personalizado + Datos + Habeas Data -->
+          <form id="reg-step-2" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-4 fade-in">
+            <!-- Tarjeta de saludo personalizado -->
+            <div class="rounded-2xl bg-gradient-to-br from-[#0a182e] to-[#173461] text-white p-4 border border-amber-400/40">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-amber-300 font-semibold">Colaborador verificado ✓</p>
+              <h2 class="font-gala text-2xl font-bold text-white mt-0.5">¡Hola, <span id="saludo-nombre" class="text-amber-300"></span>!</h2>
+              <p class="text-xs text-blue-100/85 mt-1">Qué alegría celebrar contigo nuestra Fiesta Blanca 2026.</p>
+              <div class="flex flex-wrap gap-1.5 mt-2.5">
+                <span id="saludo-area" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/15 text-white font-medium"></span>
+                <span id="saludo-proceso" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 font-medium"></span>
+              </div>
+              <button type="button" onclick="volverPaso1()" class="text-[11px] text-amber-200/80 underline mt-2.5 hover:text-white">
+                Cambiar cédula
+              </button>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Correo electrónico</label>
+              <input type="email" id="reg-email" required placeholder="tucorreo@comfamiliar.com" class="input-gala">
+              <p class="text-[11px] text-slate-400 mt-1">Aquí enviaremos tu Pase VIP con código QR.</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Número celular (WhatsApp)</label>
+              <input type="tel" inputmode="numeric" id="reg-celular" required placeholder="3XX XXX XXXX" maxlength="12" class="input-gala">
+              <p class="text-[11px] text-slate-400 mt-1">Los últimos 4 dígitos protegerán el acceso a tu Pase VIP.</p>
+            </div>
+
+            <!-- Transporte -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">¿Requiere transporte institucional?</label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <label class="cursor-pointer">
+                  <input type="radio" name="reqTransporte" value="NO" checked onchange="toggleRutasUI()" class="peer hidden">
+                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-[#0a182e] peer-checked:bg-slate-50 text-center transition">
+                    <div class="text-lg">🚗</div>
+                    <div class="text-xs font-bold text-slate-800 mt-0.5">No requiero</div>
+                    <div class="text-[10px] text-slate-500">Vehículo particular</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="reqTransporte" value="SI" onchange="toggleRutasUI()" class="peer hidden">
+                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-[#d4af37] peer-checked:bg-amber-50/70 text-center transition">
+                    <div class="text-lg">🚌</div>
+                    <div class="text-xs font-bold text-slate-800 mt-0.5">Sí, necesito bus</div>
+                    <div class="text-[10px] text-slate-500">Ida y retorno sede</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Selección de sede -->
+            <div id="container-rutas" class="hidden fade-in">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Selecciona tu sede de salida y retorno</label>
+              <select id="reg-ruta" class="input-gala font-medium text-sm">
+                <option value="" disabled selected>-- Elige tu sede --</option>
+              </select>
+              <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-1.5">
+                ℹ️ Buses con salida hacia Expofuturo y retorno a la misma sede al finalizar el evento.
+              </p>
+            </div>
+
+            <!-- Autorización Habeas Data (Obligatorio) -->
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" id="reg-habeas" required
+                  class="mt-0.5 w-4 h-4 rounded accent-[#0a182e] cursor-pointer shrink-0">
+                <span class="text-xs text-slate-700 leading-relaxed">
+                  <strong>Autorizo el tratamiento de mis datos personales (Habeas Data – Ley 1581 de 2012)</strong> por parte de <strong>Comfamiliar Risaralda</strong> para la gestión logística, asignación de transporte, control de ingreso y participación en los sorteos de Fiesta Blanca 2026.
+                </span>
+              </label>
+              <button type="button" onclick="openHabeasModal()"
+                class="text-[11px] font-bold text-[#173461] underline hover:text-amber-700 ml-6">
+                Leer aviso completo de privacidad y Habeas Data
+              </button>
+            </div>
+
+            <button type="submit" id="btn-submit-register"
+              class="w-full py-3.5 rounded-xl btn-gala-gold text-sm sm:text-base tracking-wide">
+              Confirmar Inscripción y Obtener Pase VIP
+            </button>
+          </form>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VISTA 3: CONSULTA PASE VIP                                      -->
+        <!-- =============================================================== -->
+        <section id="view-login" class="hidden fade-in space-y-4">
+          <div class="flex items-center justify-between">
+            <button onclick="showView('view-landing')" class="text-xs font-semibold text-slate-500 hover:text-slate-800">← Volver</button>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Acceso Seguro</span>
+          </div>
+
+          <div>
+            <h2 class="font-gala text-2xl font-bold text-[#0a182e]">Consulta tu Pase VIP</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Ingresa tu cédula y los últimos 4 dígitos del celular con el que te inscribiste.</p>
+          </div>
+
+          <form onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Cédula de Ciudadanía</label>
+              <input type="text" inputmode="numeric" id="login-cedula" required placeholder="Número de documento" class="input-gala font-semibold">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Últimos 4 dígitos de tu celular</label>
+              <input type="password" inputmode="numeric" id="login-ult4" required maxlength="4" placeholder="••••"
+                class="input-gala tracking-[0.4em] text-center font-bold text-lg">
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-xl btn-gala-primary font-bold text-sm">
+              Ver mi Pase VIP →
+            </button>
+          </form>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VISTA 4: PASE DIGITAL VIP (WALLET)                              -->
+        <!-- =============================================================== -->
+        <section id="view-pass" class="hidden fade-in space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-800">Pase Oficial 2026</span>
+            <button onclick="refreshPassStatus(true)"
+              class="text-xs font-semibold text-[#173461] hover:text-amber-700 flex items-center gap-1 bg-slate-100 hover:bg-amber-50 px-2.5 py-1 rounded-full transition">
+              🔄 Actualizar
+            </button>
+          </div>
+
+          <!-- Tarjeta Pase VIP -->
+          <div class="rounded-2xl overflow-hidden border border-amber-300/80 shadow-md bg-white">
+            <!-- Header Ticket -->
+            <div class="bg-gradient-to-r from-[#0a182e] via-[#15315c] to-[#0a182e] px-4 py-3.5 text-center text-white">
+              <p class="text-[10px] tracking-[0.25em] uppercase text-amber-300 font-bold">Pase VIP Personal</p>
+              <h2 id="pass-nombre" class="font-gala text-2xl font-bold leading-tight mt-0.5">Nombre Colaborador</h2>
+              <p id="pass-meta" class="text-[11px] text-blue-100/80 mt-0.5">Área · C.C. 000000</p>
+            </div>
+
+            <!-- QR Local de Alto Contraste -->
+            <div class="p-5 text-center bg-gradient-to-b from-[#fdfbf7] to-white">
+              <div class="inline-block p-3 bg-white rounded-2xl border-2 border-amber-200 shadow-sm">
+                <div id="pass-qr-container" class="flex items-center justify-center"></div>
+              </div>
+              <p id="pass-token-code" class="text-[10px] font-mono text-slate-400 mt-2 tracking-widest"></p>
+              <p id="pass-ruta" class="inline-block text-xs font-semibold text-[#0a182e] bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mt-2"></p>
+            </div>
+
+            <!-- Divisor troquelado -->
+            <div class="ticket-divider mx-4"></div>
+
+            <!-- Estado de Estaciones + Rifas -->
+            <div class="p-4 space-y-3 bg-white">
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-xl p-2 bg-slate-50 border border-slate-200">
+                  <p class="text-[10px] font-bold uppercase text-slate-500">Ingreso</p>
+                  <span id="badge-ingreso" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600">Pendiente</span>
+                </div>
+                <div class="rounded-xl p-2 bg-slate-50 border border-slate-200">
+                  <p class="text-[10px] font-bold uppercase text-slate-500">Bus Ida</p>
+                  <span id="badge-ida" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600">Pendiente</span>
+                </div>
+                <div class="rounded-xl p-2 bg-slate-50 border border-slate-200">
+                  <p class="text-[10px] font-bold uppercase text-slate-500">Bus Regreso</p>
+                  <span id="badge-regreso" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600">Pendiente</span>
+                </div>
+              </div>
+
+              <!-- Banner Rifas -->
+              <div id="badge-rifa-box" class="rounded-xl p-2.5 text-center text-xs border transition">
+                🎁 Al validar tu QR al ingreso en Expofuturo quedarás habilitado para las <strong>rifas de la noche</strong>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Acciones WOW del Pase -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="downloadPassPNG()" class="col-span-2 py-3 px-4 rounded-xl btn-gala-gold text-sm flex items-center justify-center gap-2">
+              <span>📥 Descargar Pase VIP en Imagen (PNG)</span>
+            </button>
+            <button onclick="downloadCalendarICS()" class="py-2.5 px-3 rounded-xl btn-gala-outline text-xs font-bold flex items-center justify-center gap-1.5">
+              <span>📅 Calendario</span>
+            </button>
+            <a id="link-maps-pass" href="https://www.google.com/maps/search/?api=1&query=Expofuturo+Pereira+Risaralda" target="_blank" rel="noopener"
+              class="py-2.5 px-3 rounded-xl btn-gala-outline text-xs font-bold flex items-center justify-center gap-1.5">
+              <span>📍 Cómo llegar</span>
+            </a>
+          </div>
+
+          <div class="flex items-center justify-between pt-1 text-xs">
+            <button id="btn-resend-mail" onclick="handleResendEmail()" class="text-[#173461] font-semibold underline hover:text-amber-700">
+              ✉️ Reenviar a mi correo
+            </button>
+            <button onclick="logoutUser()" class="text-slate-500 hover:text-red-600 font-semibold">
+              Cerrar sesión
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Pie discreto + Acceso Staff -->
+    <footer class="text-center mt-5 space-y-1.5">
+      <p class="text-[11px] text-blue-100/60">Comfamiliar Risaralda · Subdirección de Desarrollo Humano Organizacional</p>
+      <button onclick="openStaffModal()"
+        class="text-[11px] text-amber-200/50 hover:text-amber-200 transition underline underline-offset-4">
+        Acceso Staff y Comité Fiesta
+      </button>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA: CENTRO DE MANDO — ANALYTICS 2026 EN TIEMPO REAL                -->
+  <!-- ===================================================================== -->
+  <section id="view-stats" class="hidden relative z-10 w-full max-w-6xl navy-glass rounded-3xl p-5 sm:p-7 my-4 fade-in">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-amber-300/20">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">Centro de Mando · Fiesta Blanca 2026</span>
+        <h2 class="font-gala text-3xl font-bold text-white">Analítica en Tiempo Real</h2>
+        <p class="text-xs text-blue-200/70">Última actualización: <span id="stats-updated">--</span></p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="statsFilterArea" onchange="updateDashboard()"
+          class="bg-slate-900/90 border border-amber-300/35 text-white text-xs rounded-xl px-3 py-2 focus:outline-none">
+          <option value="TODOS">Todas las Áreas</option>
+        </select>
+        <select id="statsFilterRuta" onchange="updateDashboard()"
+          class="bg-slate-900/90 border border-amber-300/35 text-white text-xs rounded-xl px-3 py-2 focus:outline-none">
+          <option value="TODOS">Todas las Rutas</option>
+        </select>
+        <button onclick="loadStats()" class="px-3 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-200 text-xs font-bold">
+          🔄 Refrescar
+        </button>
+        <button id="btn-export-asistentes" onclick="exportCSV(true)" class="hidden px-3 py-2 rounded-xl bg-emerald-600/80 hover:bg-emerald-500 text-white text-xs font-bold">
+          📥 CSV Asistentes
+        </button>
+        <button id="btn-export-todos" onclick="exportCSV(false)" class="hidden px-3 py-2 rounded-xl bg-blue-700/80 hover:bg-blue-600 text-white text-xs font-bold">
+          📥 CSV Inscritos
+        </button>
+        <button onclick="closeFullViews()" class="px-3 py-2 rounded-xl border border-slate-500 text-slate-300 hover:text-white text-xs font-bold">
+          Salir
+        </button>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 my-5">
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-blue-200/70">Inscritos</p>
+        <p id="kpi-total" class="text-2xl font-extrabold text-white mt-0.5">0</p>
+        <p id="kpi-cobertura" class="text-[10px] text-amber-300 mt-0.5">--</p>
+      </div>
+      <div class="bg-emerald-500/10 border border-emerald-400/30 rounded-2xl p-3.5 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-emerald-200">En Expofuturo</p>
+        <p id="kpi-ingreso" class="text-2xl font-extrabold text-emerald-300 mt-0.5">0</p>
+        <p class="text-[10px] text-emerald-200/70 mt-0.5">Habilitados rifa</p>
+      </div>
+      <div class="bg-amber-500/10 border border-amber-400/30 rounded-2xl p-3.5 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-amber-200">% Asistencia</p>
+        <p id="kpi-percent" class="text-2xl font-extrabold text-amber-300 mt-0.5">0%</p>
+        <p class="text-[10px] text-amber-200/70 mt-0.5">Check-in / Inscritos</p>
+      </div>
+      <div class="bg-sky-500/10 border border-sky-400/30 rounded-2xl p-3.5 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-sky-200">Bus Ida</p>
+        <p id="kpi-ida" class="text-2xl font-extrabold text-sky-300 mt-0.5">0</p>
+        <p id="kpi-soltrans" class="text-[10px] text-sky-200/70 mt-0.5">de 0 solicitados</p>
+      </div>
+      <div class="bg-indigo-500/10 border border-indigo-400/30 rounded-2xl p-3.5 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-indigo-200">Bus Regreso</p>
+        <p id="kpi-regreso" class="text-2xl font-extrabold text-indigo-300 mt-0.5">0</p>
+        <p class="text-[10px] text-indigo-200/70 mt-0.5">Retorno seguro</p>
+      </div>
+      <div class="bg-purple-500/10 border border-purple-400/30 rounded-2xl p-3.5 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-purple-200">Ganadores Rifa</p>
+        <p id="kpi-rifas" class="text-2xl font-extrabold text-purple-300 mt-0.5">0</p>
+        <p class="text-[10px] text-purple-200/70 mt-0.5">Confirmados</p>
+      </div>
+    </div>
+
+    <!-- Gráficos Fila 1 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+      <div class="bg-slate-950/50 rounded-2xl p-4 border border-white/10">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">📊 Inscritos vs. Asistentes por Área</h3>
+        <div id="chart-area-compare"></div>
+      </div>
+      <div class="bg-slate-950/50 rounded-2xl p-4 border border-white/10">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">🚌 Logística de Buses por Sede (Demanda vs. Abordaje)</h3>
+        <div id="chart-rutas"></div>
+      </div>
+    </div>
+
+    <!-- Gráficos Fila 2 -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div class="lg:col-span-2 bg-slate-950/50 rounded-2xl p-4 border border-white/10">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">⏱️ Curva de Llegadas por Franja (30 min)</h3>
+        <div id="chart-llegadas"></div>
+      </div>
+      <div class="bg-slate-950/50 rounded-2xl p-4 border border-white/10">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">🤝 Distribución por Vinculación</h3>
+        <div id="chart-vinculacion"></div>
+      </div>
+    </div>
+
+    <div class="mt-5 bg-slate-950/50 rounded-2xl p-4 border border-white/10">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">🏢 Top Procesos con Mayor Asistencia</h3>
+      <div id="chart-proceso"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA: GRAN SORTEO / RIFAS EN VIVO (PROYECTABLE EN TARIMA)            -->
+  <!-- ===================================================================== -->
+  <section id="view-raffle" class="hidden relative z-10 w-full max-w-5xl navy-glass rounded-3xl p-5 sm:p-8 my-4 fade-in">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-amber-300/25">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-amber-300">Comfamiliar Risaralda · Fiesta Blanca 2026</span>
+        <h2 class="font-gala text-3xl sm:text-4xl font-bold text-white">Gran Sorteo en Vivo ✨</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold">
+          🎟️ Elegibles presentes: <strong id="raffle-eligible-count">0</strong>
+        </span>
+        <button onclick="loadRaffleData()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-amber-200">
+          🔄 Actualizar Urna
+        </button>
+        <button onclick="closeFullViews()" class="px-3 py-1.5 rounded-xl border border-slate-500 text-slate-300 hover:text-white text-xs font-bold">
+          Salir
+        </button>
+      </div>
+    </div>
+
+    <!-- Controles de Ronda -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-5">
+      <div>
+        <label class="block text-[11px] uppercase tracking-wider text-amber-200/80 font-semibold mb-1">Ronda / Momento</label>
+        <input type="text" id="raffle-round" value="Ronda 6:45 PM"
+          class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-amber-300/35 text-white text-sm font-semibold focus:outline-none">
+      </div>
+      <div>
+        <label class="block text-[11px] uppercase tracking-wider text-amber-200/80 font-semibold mb-1">Cantidad de Ganadores</label>
+        <select id="raffle-qty" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-amber-300/35 text-white text-sm font-semibold focus:outline-none">
+          <option value="1">1 Ganador (Modo Suspenso)</option>
+          <option value="3">3 Ganadores en bloque</option>
+          <option value="5">5 Ganadores en bloque</option>
+          <option value="6">6 Ganadores en bloque</option>
+          <option value="12">12 Ganadores (Tanda 8:15 PM)</option>
+        </select>
+      </div>
+      <div class="flex items-end">
+        <button id="btn-spin-raffle" onclick="iniciarSorteo()"
+          class="w-full py-2.5 px-4 rounded-xl btn-gala-gold text-sm sm:text-base tracking-wide">
+          ✨ ¡Girar Urna Digital!
+        </button>
+      </div>
+    </div>
+
+    <!-- Escenario del Ganador -->
+    <div class="rounded-3xl bg-gradient-to-b from-white/10 to-slate-950/70 border-2 border-amber-300/45 p-6 sm:p-10 text-center min-h-[260px] flex flex-col items-center justify-center relative overflow-hidden">
+      <p id="raffle-stage-label" class="text-xs uppercase tracking-[0.3em] text-amber-300 font-bold mb-3">
+        URNA DIGITAL VERIFICADA CON CHECK-IN
+      </p>
+
+      <!-- Resultado individual / Ruleta -->
+      <div id="raffle-single-box" class="w-full">
+        <div id="raffle-display-name" class="font-gala text-4xl sm:text-6xl font-bold text-white leading-tight break-words">
+          Listo para sortear
+        </div>
+        <p id="raffle-display-sub" class="text-sm sm:text-lg text-amber-200 mt-2 font-medium">
+          Solo participan colaboradores inscritos que registraron ingreso en Expofuturo
+        </p>
+      </div>
+
+      <!-- Resultado múltiple (ej. 12 ganadores) -->
+      <div id="raffle-multi-box" class="hidden w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-left mt-2"></div>
+
+      <!-- Botones de Confirmación / Re-sorteo -->
+      <div id="raffle-actions" class="hidden flex flex-wrap items-center justify-center gap-3 mt-6 pt-5 border-t border-white/15 w-full">
+        <button onclick="guardarResultadoRifa('CONFIRMADO')"
+          class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg">
+          ✅ Confirmar Ganador(es) en Acta
+        </button>
+        <button onclick="guardarResultadoRifa('AUSENTE')"
+          class="px-5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-300 text-amber-200 font-bold text-sm">
+          ↩️ Ausente (Registrar y Re-sortear)
+        </button>
+      </div>
+    </div>
+
+    <!-- Historial Oficial de Ganadores -->
+    <div class="mt-6">
+      <div class="flex items-center justify-between mb-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-200">🏆 Acta Oficial de Ganadores de la Noche</h3>
+        <span id="raffle-history-count" class="text-xs text-slate-400">0 registros</span>
+      </div>
+      <div id="raffle-history-list" class="max-h-56 overflow-y-auto space-y-2 pr-1">
+        <p class="text-xs text-slate-400 italic">Aún no se han registrado ganadores.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL STAFF: ESCÁNER MODO CONCIERTO + PLAN B MANUAL + CONTINGENCIA    -->
+  <!-- ===================================================================== -->
+  <div id="staffModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 overflow-y-auto">
+    <div class="w-full max-w-lg navy-glass rounded-3xl p-5 sm:p-6 my-auto">
+
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300">Operación Expofuturo</span>
+          <h2 class="font-gala text-2xl font-bold text-white">Staff Control 2026</h2>
+        </div>
+        <button onclick="closeStaffModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-red-500/30 text-white text-xl leading-none">×</button>
+      </div>
+
+      <!-- Login Staff -->
+      <div id="staff-login" class="pt-5 space-y-4">
+        <p class="text-xs text-blue-100/80">Ingresa la clave de <strong>Logística (Staff)</strong> o <strong>Comité (Supervisor)</strong>.</p>
+        <input type="password" id="staffPass" placeholder="Contraseña de acceso"
+          class="w-full p-3.5 rounded-xl bg-slate-900 border border-amber-300/35 text-white text-base focus:outline-none focus:border-amber-300"
+          onkeydown="if(event.key==='Enter') loginStaff();">
+        <button onclick="loginStaff()" class="w-full py-3 rounded-xl btn-gala-gold text-sm">
+          Ingresar al Panel
+        </button>
+      </div>
+
+      <!-- Panel Staff Autenticado -->
+      <div id="staff-panel" class="hidden pt-4 space-y-4">
+
+        <!-- Barra de Rol + Accesos Rápidos -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white/5 rounded-2xl p-3 border border-white/10">
+          <div class="text-xs">
+            <span id="staff-role-badge" class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 font-bold uppercase text-[10px]">STAFF</span>
+            <span class="text-slate-300 ml-2">En Expofuturo: <strong id="staff-live-in" class="text-emerald-300">0</strong> / <span id="staff-live-tot">0</span></span>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="openStatsFromStaff()" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-sky-200 text-xs font-bold">
+              📊 Analytics
+            </button>
+            <button id="btn-open-raffle" onclick="openRaffleFromStaff()" class="hidden px-2.5 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/50 text-amber-200 text-xs font-bold">
+              🏆 Rifas
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs internos Staff -->
+        <div class="grid grid-cols-3 gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-white/10">
+          <button onclick="switchStaffTab('scan')" id="tab-btn-scan"
+            class="py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition">📷 Escáner QR</button>
+          <button onclick="switchStaffTab('manual')" id="tab-btn-manual"
+            class="py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">🔎 Manual</button>
+          <button onclick="switchStaffTab('contingencia')" id="tab-btn-contingencia"
+            class="hidden py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">🆘 Contingencia</button>
+        </div>
+
+        <!-- TAB 1: ESCÁNER QR -->
+        <div id="staff-tab-scan" class="space-y-3">
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setScanMode('INGRESO')" id="mode-INGRESO"
+              class="py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-emerald-600 border-emerald-300 text-white">
+              🎟️ INGRESO
+            </button>
+            <button onclick="setScanMode('TRANSPORTE_IDA')" id="mode-TRANSPORTE_IDA"
+              class="py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-slate-800 border-slate-700 text-slate-300">
+              🚌 BUS IDA
+            </button>
+            <button onclick="setScanMode('TRANSPORTE_REGRESO')" id="mode-TRANSPORTE_REGRESO"
+              class="py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-slate-800 border-slate-700 text-slate-300">
+              🌙 REGRESO
+            </button>
+          </div>
+
+          <!-- Controles de Cámara (Gesto directo + Respaldo Cámara Nativa) -->
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-toggle-cam" onclick="toggleLiveCamera()"
+              class="py-2.5 px-3 rounded-xl btn-gala-gold text-xs flex items-center justify-center gap-1.5">
+              <span>📷 Activar Cámara en Vivo</span>
+            </button>
+            <label for="qr-photo-input"
+              class="cursor-pointer py-2.5 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/50 text-sky-100 text-xs font-bold flex items-center justify-center gap-1.5 text-center transition">
+              <span>📸 Escanear con Foto</span>
+            </label>
+            <input type="file" id="qr-photo-input" accept="image/*" capture="environment" class="hidden" onchange="handleQrPhotoFile(event)">
+          </div>
+
+          <div id="camera-controls-active" class="hidden flex items-center justify-between gap-2">
+            <select id="camera-select" onchange="switchCameraDevice()"
+              class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-amber-300/35 text-white text-xs focus:outline-none"></select>
+            <button onclick="stopScanner()" class="px-3 py-1.5 rounded-lg bg-red-600/80 hover:bg-red-500 text-white text-xs font-bold">
+              ⏹️ Detener
+            </button>
+          </div>
+
+          <div id="reader" class="min-h-[160px] flex items-center justify-center text-xs text-slate-400 p-3 text-center">
+            Toca «📷 Activar Cámara en Vivo» o «📸 Escanear con Foto» para leer un Pase VIP.
+          </div>
+          <div id="qr-file-helper" class="hidden"></div>
+
+          <!-- Diagnóstico de permisos (solo visible si el navegador/iframe bloquea getUserMedia) -->
+          <div id="camera-help-box" class="hidden rounded-xl bg-amber-500/15 border border-amber-400/45 p-3 text-[11px] text-amber-100 space-y-1.5">
+            <p class="font-bold text-amber-300">⚠️ Permiso de cámara en vivo bloqueado</p>
+            <p id="camera-help-reason" class="text-amber-100/90"></p>
+            <ul class="list-disc pl-4 space-y-0.5 text-amber-100/85">
+              <li>Usa <strong>📸 Escanear con Foto</strong> (abre la cámara del celular directamente sin bloqueo).</li>
+              <li>Asegúrate de abrir el enlace en <strong>Chrome o Safari</strong> (no dentro de WhatsApp o Teams) y permitir cámara en el ícono del candado.</li>
+              <li>También puedes usar un <strong>lector QR USB/Bluetooth</strong> o digitar la cédula aquí abajo.</li>
+            </ul>
+          </div>
+
+          <!-- Entrada rápida para pistola QR USB/Bluetooth o cédula -->
+          <div class="flex gap-2">
+            <input type="text" id="quick-scan-input" placeholder="⚡ Lector QR USB/BT o cédula + Enter..."
+              class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-amber-300/35 text-white text-xs focus:outline-none focus:border-amber-300"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();submitQuickScan();}">
+            <button onclick="submitQuickScan()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+              Validar
+            </button>
+          </div>
+
+          <div id="scan-status-bar" class="rounded-xl bg-slate-900/90 border border-white/10 p-3 text-center text-xs text-slate-200">
+            Modo <strong>INGRESO</strong> activo. Listo para escanear.
+          </div>
+
+          <!-- Últimos escaneos de la sesión -->
+          <div class="bg-white/5 rounded-xl p-3 border border-white/10">
+            <div class="flex justify-between text-[11px] text-amber-200/80 font-bold mb-1.5">
+              <span>Últimos registros en este dispositivo</span>
+              <span>Sesión: <strong id="local-scan-count">0</strong></span>
+            </div>
+            <div id="recent-scans-list" class="space-y-1 text-xs text-slate-300 max-h-28 overflow-y-auto">
+              <p class="text-slate-500 italic">Sin escaneos todavía.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: BÚSQUEDA MANUAL (PLAN B) -->
+        <div id="staff-tab-manual" class="hidden space-y-3">
+          <div class="flex gap-2">
+            <input type="text" id="manual-query" placeholder="Buscar por cédula o nombre..."
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-amber-300/35 text-white text-sm focus:outline-none"
+              onkeydown="if(event.key==='Enter') runManualSearch();">
+            <button onclick="runManualSearch()" class="px-4 py-2.5 rounded-xl btn-gala-gold text-xs">Buscar</button>
+          </div>
+          <div id="manual-results" class="space-y-2 max-h-80 overflow-y-auto">
+            <p class="text-xs text-slate-400 text-center py-6">Digita al menos 2 caracteres (cédula o apellido) para buscar un colaborador inscrito.</p>
+          </div>
+        </div>
+
+        <!-- TAB 3: REGISTRO DE CONTINGENCIA (SOLO SUPERVISOR) -->
+        <div id="staff-tab-contingencia" class="hidden space-y-3">
+          <div class="rounded-xl bg-amber-500/15 border border-amber-400/40 p-3 text-xs text-amber-100">
+            🆘 <strong>Solo para colaboradores activos en base que no alcanzaron a inscribirse.</strong> Crea su registro y marca su ingreso de inmediato (habilitado para rifas).
+          </div>
+          <form onsubmit="handleContingenciaSubmit(event)" class="space-y-2.5">
+            <input type="text" inputmode="numeric" id="cont-cedula" required placeholder="Cédula del colaborador *"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/20 text-white text-sm">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="tel" id="cont-celular" placeholder="Celular (opcional)"
+                class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/20 text-white text-sm">
+              <input type="email" id="cont-email" placeholder="Correo (opcional)"
+                class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/20 text-white text-sm">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="cont-req-trans" onchange="toggleContRuta()" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/20 text-white text-xs">
+                <option value="NO">Sin bus institucional</option>
+                <option value="SI">Usará bus de regreso</option>
+              </select>
+              <select id="cont-ruta" class="hidden w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/20 text-white text-xs"></select>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm">
+              ✅ Validar en Base y Autorizar Ingreso
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OVERLAY FULLSCREEN FEEDBACK DEL ESCÁNER (MODO CONCIERTO)              -->
+  <!-- ===================================================================== -->
+  <div id="scanFlashOverlay" class="hidden flash-overlay" onclick="dismissFlashOverlay()">
+    <div id="flash-icon" class="text-7xl mb-3"></div>
+    <h3 id="flash-title" class="font-gala text-4xl sm:text-5xl font-bold text-white"></h3>
+    <p id="flash-name" class="text-xl sm:text-2xl font-extrabold text-white mt-2"></p>
+    <p id="flash-detail" class="text-sm sm:text-base text-white/90 mt-1 max-w-md"></p>
+    <p class="text-xs text-white/75 mt-6 uppercase tracking-widest">Toca la pantalla para continuar</p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL INFORMATIVO (VESTUARIO / AGENDA / TRANSPORTE / HABEAS DATA)     -->
+  <!-- ===================================================================== -->
+  <div id="infoModal" class="hidden fixed inset-0 z-60 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeInfoModal();">
+    <div class="pearl-card w-full max-w-md rounded-3xl overflow-hidden fade-in max-h-[85vh] flex flex-col">
+      <div class="bg-[#0a182e] px-5 py-4 flex items-center justify-between text-white">
+        <h3 id="infoModalTitle" class="font-gala text-2xl font-bold text-amber-300">Información</h3>
+        <button onclick="closeInfoModal()" class="text-white/70 hover:text-white text-2xl leading-none">×</button>
+      </div>
+      <div id="infoModalBody" class="p-5 overflow-y-auto text-sm text-slate-700 space-y-3"></div>
+      <div class="p-4 border-t border-slate-200 bg-slate-50 text-right">
+        <button onclick="closeInfoModal()" class="px-5 py-2 rounded-xl btn-gala-primary text-xs font-bold">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ESTADO GLOBAL
+    // =========================================================================
+    const APP = {
+      config: {
+        isOpen: true,
+        fechaEventoIso: "2026-12-18T17:00:00-05:00",
+        fechaFinIso: "2026-12-19T02:00:00-05:00",
+        fechaLimiteTexto: "10 de diciembre de 2026",
+        lugarNombre: "Expofuturo – Pabellón",
+        lugarCiudad: "Pereira, Risaralda",
+        lugarMapsUrl: "https://www.google.com/maps/search/?api=1&query=Expofuturo+Pereira+Risaralda",
+        rutas: [
+          { id: "CENTRO", label: "Sede Centro ↔ Expofuturo (Ida y retorno)", sede: "Sede Centro" },
+          { id: "CIRCUNVALAR", label: "Sede Circunvalar ↔ Expofuturo (Ida y retorno)", sede: "Sede Circunvalar" },
+          { id: "DOSQUEBRADAS", label: "Sede Dosquebradas ↔ Expofuturo (Ida y retorno)", sede: "Sede Dosquebradas" }
+        ]
+      },
+      verifiedEmp: null,
+      currentUser: null,
+      currentUserUlt4: "",
+      lastPassRefresh: 0,
+      staffPass: "",
+      staffRole: null,
+      scanMode: "INGRESO",
+      scanner: null,
+      scannerRunning: false,
+      localScanCount: 0,
+      recentScans: [],
+      statsData: [],
+      statsMeta: {},
+      raffleEligible: [],
+      raffleHistory: [],
+      pendingWinners: [],
+      isSpinning: false,
+      flashTimeout: null,
+      charts: {}
+    };
+
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbx0XuLRGnvRx4d047WVe5YebZNMsUx9Gr3L_mdEEezcC5PnNatjZAEL-vLFjMRKtALP/exec";
+    const IS_GAS_IFRAME = (typeof google !== "undefined" && google.script && google.script.run);
+
+    // Puente automático: cuando se hospeda en HTTPS propio (Netlify / GitHub Pages / Cloudflare / Servidor)
+    // fuera del iframe de Google Apps Script, la cámara en vivo funciona 100% nativa y todas las llamadas
+    // se envían al backend Apps Script vía POST JSON (sin preflight CORS).
+    if (!IS_GAS_IFRAME) {
+      function createFetchRunner(onOk, onErr) {
+        return new Proxy({}, {
+          get(_, prop) {
+            if (prop === "withSuccessHandler") return (fn) => createFetchRunner(fn, onErr);
+            if (prop === "withFailureHandler") return (fn) => createFetchRunner(onOk, fn);
+            return (...args) => {
+              fetch(GAS_API_URL, {
+                method: "POST",
+                redirect: "follow",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: String(prop), args })
+              })
+                .then(async (res) => {
+                  const text = await res.text();
+                  let data;
+                  try {
+                    data = JSON.parse(text);
+                  } catch (_) {
+                    throw new Error("El backend Apps Script no devolvió JSON. Verifica haber publicado la nueva versión con doPost.");
+                  }
+                  if (!res.ok) throw new Error(data.message || ("HTTP " + res.status));
+                  return data;
+                })
+                .then((data) => { if (onOk) onOk(data); })
+                .catch((err) => {
+                  if (onErr) onErr(err);
+                  else console.error("Error API:", err);
+                });
+            };
+          }
+        });
+      }
+      window.google = {
+        script: {
+          get run() { return createFetchRunner(null, null); }
+        }
+      };
+    }
+
+    const HAS_GAS = true;
+
+    // =========================================================================
+    // INICIALIZACIÓN & CUENTA REGRESIVA
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      populateRutasSelects();
+      startCountdown();
+      initAppFromServer();
+
+      // Actualización suave al volver a la pestaña (sin polling agresivo cada 5s)
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && APP.currentUser && Date.now() - APP.lastPassRefresh > 30000) {
+          refreshPassStatus(false);
+        }
+      });
+    });
+
+    function initAppFromServer() {
+      if (!HAS_GAS) return;
+      google.script.run
+        .withSuccessHandler((cfg) => {
+          if (!cfg) return;
+          APP.config = Object.assign(APP.config, cfg);
+          populateRutasSelects();
+
+          const mapsEl = document.getElementById("link-maps-pass");
+          if (mapsEl && cfg.lugarMapsUrl) mapsEl.href = cfg.lugarMapsUrl;
+
+          if (!cfg.isOpen) {
+            const btn = document.getElementById("btn-register-landing");
+            if (btn) {
+              btn.disabled = true;
+              btn.innerHTML = "<span>🔒 Inscripciones cerradas</span>";
+            }
+            const banner = document.getElementById("deadline-banner");
+            if (banner) {
+              banner.innerHTML = `<span>🔒</span><span>El plazo de inscripción cerró el <strong>${escapeHtml(cfg.fechaLimiteTexto)}</strong>. Si ya te inscribiste, consulta tu Pase VIP abajo.</span>`;
+            }
+          }
+        })
+        .getAppConfig();
+    }
+
+    function populateRutasSelects() {
+      const rutas = APP.config.rutas || [];
+      const regSel = document.getElementById("reg-ruta");
+      const contSel = document.getElementById("cont-ruta");
+      if (regSel) {
+        regSel.innerHTML = '<option value="" disabled selected>-- Elige tu sede --</option>';
+        rutas.forEach(r => {
+          const opt = document.createElement("option");
+          opt.value = r.label;
+          opt.textContent = r.label;
+          regSel.appendChild(opt);
+        });
+      }
+      if (contSel) {
+        contSel.innerHTML = "";
+        rutas.forEach(r => {
+          const opt = document.createElement("option");
+          opt.value = r.label;
+          opt.textContent = r.sede || r.label;
+          contSel.appendChild(opt);
+        });
+      }
+    }
+
+    function startCountdown() {
+      function tick() {
+        const target = new Date(APP.config.fechaEventoIso).getTime();
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          document.getElementById("cd-days").textContent = "00";
+          document.getElementById("cd-hours").textContent = "00";
+          document.getElementById("cd-mins").textContent = "00";
+          document.getElementById("cd-secs").textContent = "00";
+          return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
+        document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+        document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+        document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN & UTILIDADES UI
+    // =========================================================================
+    function showView(viewId) {
+      document.getElementById("mainContainer").classList.remove("hidden");
+      document.getElementById("view-stats").classList.add("hidden");
+      document.getElementById("view-raffle").classList.add("hidden");
+
+      ["view-landing", "view-register", "view-login", "view-pass"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      const el = document.getElementById(viewId);
+      if (el) el.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showFullView(viewId) {
+      document.getElementById("mainContainer").classList.add("hidden");
+      document.getElementById("view-stats").classList.add("hidden");
+      document.getElementById("view-raffle").classList.add("hidden");
+      document.getElementById(viewId).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeFullViews() {
+      stopConfetti();
+      showView("view-landing");
+    }
+
+    function setLoading(show, text) {
+      const el = document.getElementById("globalLoader");
+      if (text) document.getElementById("loaderText").textContent = text;
+      el.classList.toggle("hidden", !show);
+    }
+
+    function showToast(msg, type = "info") {
+      const box = document.getElementById("toast");
+      const styles = {
+        success: "bg-emerald-600 text-white border-emerald-300",
+        error: "bg-red-600 text-white border-red-300",
+        warning: "bg-amber-500 text-slate-950 border-amber-200",
+        info: "bg-[#0a182e] text-amber-200 border-amber-400/60"
+      };
+      box.innerHTML = `<div class="px-4 py-3 rounded-2xl border shadow-2xl text-xs sm:text-sm font-semibold text-center fade-in ${styles[type] || styles.info}">${escapeHtml(msg)}</div>`;
+      box.classList.remove("hidden");
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add("hidden"), 4200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // MODALES DE INFORMACIÓN Y HABEAS DATA
+    // =========================================================================
+    function openInfoModal(topic) {
+      const title = document.getElementById("infoModalTitle");
+      const body = document.getElementById("infoModalBody");
+
+      if (topic === "vestuario") {
+        title.textContent = "🤍 Código de Vestuario · Fiesta Blanca";
+        body.innerHTML = `
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-center">
+            <p class="font-bold text-[#0a182e]">Temática oficial: FIESTA BLANCA</p>
+            <p class="text-xs text-slate-600 mt-1">Una noche cálida, luminosa y elegante bajo guirnaldas de luz.</p>
+          </div>
+          <ul class="space-y-2 text-xs leading-relaxed">
+            <li>✨ <strong>Recomendado:</strong> Vestido blanco, camisa o blusa blanca combinada con pantalón blanco, beige claro o jean elegante.</li>
+            <li>👟 <strong>Comodidad:</strong> Usa calzado cómodo para disfrutar la pista de baile, las orquestas y la Hora Loca hasta las 2:00 a. m.</li>
+            <li>📸 <strong>Tip:</strong> Los tonos blancos y neutros resaltarán increíble en las fotografías de nuestra gran celebración.</li>
+          </ul>`;
+      } else if (topic === "agenda") {
+        title.textContent = "🎶 Agenda · 18 de Diciembre 2026";
+        body.innerHTML = `
+          <div class="space-y-2 text-xs">
+            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">5:00 PM</strong><span>Ingreso Expofuturo Pabellón con validación de QR y bienvenida.</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">5:30 PM</strong><span>DJ Ambientación y saludo del animador (5:40 PM).</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">6:00 PM</strong><span>Saludo Institucional: Dirección Administrativa y Desarrollo Humano.</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-amber-50 border border-amber-200"><strong class="text-amber-900 w-16 shrink-0">6:15 PM</strong><span><strong>Reconocimientos Institucionales</strong> (8 categorías de valores Comfamiliar).</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-amber-50 border border-amber-200"><strong class="text-amber-900 w-16 shrink-0">6:45 PM</strong><span><strong>Primera Ronda de Sorteos y Rifas</strong> (entre asistentes con QR validado).</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">7:15 PM</strong><span>DJ en vivo · <strong>8:15 PM</strong> Segunda ronda de rifas (12 ganadores).</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">8:30 PM</strong><span>Primera salida Orquesta · <strong>9:25 PM</strong> Hora Loca y Simulacro Fin de Año.</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">10:15 PM</strong><span>Segunda salida Orquesta · <strong>11:00 PM</strong> Última ronda de rifas.</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">2:00 AM</strong><span>Despedida y salida de buses de retorno a las sedes.</span></div>
+          </div>`;
+      } else if (topic === "transporte") {
+        title.textContent = "🚌 Transporte y Ubicación";
+        const rutasHtml = (APP.config.rutas || []).map(r =>
+          `<li class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"><strong>${escapeHtml(r.label)}</strong><div class="text-slate-500 mt-0.5">${escapeHtml(r.horario || "Ida y retorno a la misma sede")}</div></li>`
+        ).join("");
+        body.innerHTML = `
+          <p class="text-xs text-slate-600">Contaremos con buses institucionales de ida y retorno para quienes soliciten transporte al inscribirse:</p>
+          <ul class="space-y-2">${rutasHtml}</ul>
+          <div class="pt-2">
+            <a href="${APP.config.lugarMapsUrl}" target="_blank" rel="noopener"
+              class="w-full py-2.5 px-4 rounded-xl btn-gala-outline text-xs font-bold flex items-center justify-center gap-2">
+              📍 Abrir Expofuturo Pabellón en Google Maps
+            </a>
+          </div>`;
+      }
+      document.getElementById("infoModal").classList.remove("hidden");
+    }
+
+    function openHabeasModal() {
+      document.getElementById("infoModalTitle").textContent = "🛡️ Aviso de Privacidad · Habeas Data";
+      document.getElementById("infoModalBody").innerHTML = `
+        <p class="text-xs leading-relaxed">
+          En cumplimiento de la <strong>Ley Estatutaria 1581 de 2012</strong>, el Decreto 1377 de 2013 y la Política de Tratamiento de Datos Personales de la <strong>Caja de Compensación Familiar de Risaralda – Comfamiliar Risaralda</strong>, al marcar la casilla de autorización usted autoriza de manera previa, expresa e informada el tratamiento de los datos suministrados (cédula, nombre, correo electrónico, número celular y selección de transporte) para las siguientes finalidades exclusivas del evento <strong>Fiesta Blanca 2026</strong>:
+        </p>
+        <ul class="list-disc pl-5 text-xs space-y-1.5 text-slate-600">
+          <li>Validar su vinculación activa como colaborador(a) de la institución.</li>
+          <li>Generar y enviar su Pase Digital VIP (código QR) y comunicaciones logísticas del evento.</li>
+          <li>Planificar rutas y controlar el abordaje seguro de los buses institucionales de ida y retorno.</li>
+          <li>Registrar su ingreso en Expofuturo Pabellón y habilitar su participación en los sorteos/rifas oficiales de la noche.</li>
+          <li>Generar informes estadísticos internos de asistencia por área y proceso.</li>
+        </ul>
+        <p class="text-xs leading-relaxed text-slate-600">
+          Como titular de los datos personales usted tiene derecho a conocer, actualizar, rectificar y solicitar la supresión de su información a través de los canales oficiales de <strong>Comfamiliar Risaralda</strong>.
+        </p>`;
+      document.getElementById("infoModal").classList.remove("hidden");
+    }
+
+    function closeInfoModal() {
+      document.getElementById("infoModal").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // FLUJO DE INSCRIPCIÓN EN 2 PASOS
+    // =========================================================================
+    function startRegistrationFlow() {
+      if (!APP.config.isOpen) {
+        return showToast("El plazo de inscripción ha finalizado.", "warning");
+      }
+      APP.verifiedEmp = null;
+      document.getElementById("reg-cedula").value = "";
+      document.getElementById("reg-already-box").classList.add("hidden");
+      document.getElementById("reg-step-1").classList.remove("hidden");
+      document.getElementById("reg-step-2").classList.add("hidden");
+      document.getElementById("reg-step-badge").textContent = "Paso 1 de 2";
+      showView("view-register");
+      setTimeout(() => document.getElementById("reg-cedula").focus(), 120);
+    }
+
+    function volverPaso1() {
+      document.getElementById("reg-step-2").classList.add("hidden");
+      document.getElementById("reg-step-1").classList.remove("hidden");
+      document.getElementById("reg-step-badge").textContent = "Paso 1 de 2";
+    }
+
+    function validarPaso1() {
+      const cedula = document.getElementById("reg-cedula").value.replace(/\D/g, "");
+      if (!cedula || cedula.length < 5) {
+        return showToast("Ingresa un número de cédula válido.", "warning");
+      }
+      if (!HAS_GAS) {
+        return showToast("Abre esta aplicación desde Google Apps Script para validar en línea.", "info");
+      }
+
+      document.getElementById("reg-already-box").classList.add("hidden");
+      setLoading(true, "Verificando en base de colaboradores...");
+
+      google.script.run
+        .withSuccessHandler((res) => {
+          setLoading(false);
+          if (!res) return showToast("Respuesta inesperada del servidor.", "error");
+
+          if (res.status === "OK") {
+            APP.verifiedEmp = res;
+            document.getElementById("saludo-nombre").textContent = res.primerNombre || res.nombre;
+            document.getElementById("saludo-area").textContent = "📍 " + (res.area || "Comfamiliar");
+            document.getElementById("saludo-proceso").textContent = res.proceso && res.proceso !== "N/A" ? ("✨ " + res.proceso) : "Colaborador activo";
+            document.getElementById("reg-email").value = res.correoSugerido || "";
+            document.getElementById("reg-celular").value = "";
+            document.getElementById("reg-habeas").checked = false;
+            document.querySelector('input[name="reqTransporte"][value="NO"]').checked = true;
+            toggleRutasUI();
+
+            document.getElementById("reg-step-1").classList.add("hidden");
+            document.getElementById("reg-step-2").classList.remove("hidden");
+            document.getElementById("reg-step-badge").textContent = "Paso 2 de 2";
+          } else if (res.status === "ALREADY_REGISTERED") {
+            document.getElementById("reg-already-msg").textContent = `¡Hola ${res.nombre || ""}! Ya cuentas con inscripción activa para Fiesta Blanca 2026.`;
+            document.getElementById("reg-already-box").classList.remove("hidden");
+          } else {
+            showToast(res.message || "No se pudo validar tu cédula.", "error");
+          }
+        })
+        .withFailureHandler((err) => {
+          setLoading(false);
+          showToast("Error de conexión: " + err.message, "error");
+        })
+        .preValidarCedula(cedula);
+    }
+
+    function irALoginConCedula() {
+      const ced = document.getElementById("reg-cedula").value.replace(/\D/g, "");
+      document.getElementById("login-cedula").value = ced;
+      document.getElementById("login-ult4").value = "";
+      showView("view-login");
+      setTimeout(() => document.getElementById("login-ult4").focus(), 120);
+    }
+
+    function toggleRutasUI() {
+      const val = document.querySelector('input[name="reqTransporte"]:checked').value;
+      const box = document.getElementById("container-rutas");
+      const sel = document.getElementById("reg-ruta");
+      if (val === "SI") {
+        box.classList.remove("hidden");
+        sel.required = true;
+      } else {
+        box.classList.add("hidden");
+        sel.required = false;
+        sel.value = "";
+      }
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      if (!APP.verifiedEmp) return volverPaso1();
+
+      const email = document.getElementById("reg-email").value.trim();
+      const celular = document.getElementById("reg-celular").value.replace(/\D/g, "");
+      const reqTransporte = document.querySelector('input[name="reqTransporte"]:checked').value;
+      const ruta = reqTransporte === "SI" ? document.getElementById("reg-ruta").value : "Particular / No Aplica";
+      const aceptaHabeasData = document.getElementById("reg-habeas").checked;
+
+      if (celular.length < 10) {
+        return showToast("Ingresa un número celular válido de 10 dígitos.", "warning");
+      }
+      if (!aceptaHabeasData) {
+        return showToast("Debes aceptar el aviso de Habeas Data para inscribirte.", "warning");
+      }
+
+      setLoading(true, "Confirmando inscripción y generando tu Pase VIP...");
+
+      google.script.run
+        .withSuccessHandler((res) => {
+          setLoading(false);
+          if (res && res.success) {
+            APP.currentUserUlt4 = celular.slice(-4);
+            renderUserPass(res.registro);
+            showView("view-pass");
+            showToast(res.message, res.correoEnviado ? "success" : "warning");
+          } else {
+            showToast((res && res.message) || "No se pudo completar el registro.", "error");
+          }
+        })
+        .withFailureHandler((err) => {
+          setLoading(false);
+          showToast("Error de conexión: " + err.message, "error");
+        })
+        .validarYRegistrar({
+          cedula: APP.verifiedEmp.cedula,
+          email,
+          celular,
+          reqTransporte,
+          ruta,
+          aceptaHabeasData
+        });
+    }
+
+    // =========================================================================
+    // LOGIN & PASE DIGITAL VIP (QR LOCAL + PNG + ICS)
+    // =========================================================================
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const cedula = document.getElementById("login-cedula").value.replace(/\D/g, "");
+      const ult4 = document.getElementById("login-ult4").value.replace(/\D/g, "");
+
+      if (!cedula || ult4.length !== 4) {
+        return showToast("Ingresa tu cédula y los últimos 4 dígitos de tu celular.", "warning");
+      }
+      if (!HAS_GAS) {
+        return showToast("Conecta este archivo en Google Apps Script para consultar pases reales.", "info");
+      }
+
+      setLoading(true, "Buscando tu Pase VIP...");
+      google.script.run
+        .withSuccessHandler((res) => {
+          setLoading(false);
+          if (res && res.success) {
+            APP.currentUserUlt4 = ult4;
+            renderUserPass(res.registro);
+            showView("view-pass");
+          } else {
+            showToast((res && res.message) || "No encontramos tu registro.", "error");
+          }
+        })
+        .withFailureHandler((err) => {
+          setLoading(false);
+          showToast("Error de conexión: " + err.message, "error");
+        })
+        .loginUsuario(cedula, ult4);
+    }
+
+    function renderUserPass(reg) {
+      APP.currentUser = reg;
+      APP.lastPassRefresh = Date.now();
+
+      document.getElementById("pass-nombre").textContent = reg.nombre;
+      document.getElementById("pass-meta").textContent = `${reg.area || "Comfamiliar"} · C.C. ${reg.cedula}`;
+      document.getElementById("pass-token-code").textContent = reg.tokenQR;
+      document.getElementById("pass-ruta").textContent =
+        reg.reqTransporte === "SI" ? ("🚌 " + reg.ruta) : "🚗 Vehículo particular";
+
+      // Generar QR 100% local en navegador (sin depender de internet ni QuickChart)
+      const qrBox = document.getElementById("pass-qr-container");
+      qrBox.innerHTML = "";
+      new QRCode(qrBox, {
+        text: reg.tokenQR,
+        width: 196,
+        height: 196,
+        colorDark: "#0a182e",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+
+      updatePassBadges(reg.estadoIngreso, reg.estadoIda, reg.estadoRegreso, reg.reqTransporte, reg.habilitadoRifa);
+    }
+
+    function updatePassBadges(ingreso, ida, regreso, reqTrans, habilitadoRifa) {
+      const setBadge = (id, stateStr, isNA) => {
+        const el = document.getElementById(id);
+        if (isNA) {
+          el.className = "inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-400";
+          el.textContent = "No Aplica";
+          return;
+        }
+        const ok = stateStr && (stateStr.includes("INGRESADO") || stateStr.includes("ABORDADO"));
+        if (ok) {
+          el.className = "inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300";
+          el.textContent = stateStr.includes("INGRESADO") ? "Ingresado ✓" : "Abordado ✓";
+        } else {
+          el.className = "inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200";
+          el.textContent = "Pendiente";
+        }
+      };
+
+      setBadge("badge-ingreso", ingreso, false);
+      setBadge("badge-ida", ida, reqTrans !== "SI");
+      setBadge("badge-regreso", regreso, reqTrans !== "SI");
+
+      const rifaBox = document.getElementById("badge-rifa-box");
+      if (habilitadoRifa) {
+        rifaBox.className = "rounded-xl p-2.5 text-center text-xs font-bold bg-gradient-to-r from-amber-100 via-yellow-50 to-amber-100 border border-amber-400 text-amber-950";
+        rifaBox.innerHTML = "🏆 ¡Ingreso confirmado! Ya participas en las <strong>rifas de la noche</strong>.";
+      } else {
+        rifaBox.className = "rounded-xl p-2.5 text-center text-xs bg-amber-50/70 border border-amber-200 text-amber-900";
+        rifaBox.innerHTML = "🎁 Al validar tu QR al ingreso en Expofuturo quedarás habilitado para las <strong>rifas de la noche</strong>.";
+      }
+    }
+
+    function refreshPassStatus(showFeedback) {
+      if (!APP.currentUser || !HAS_GAS) return;
+      APP.lastPassRefresh = Date.now();
+      google.script.run
+        .withSuccessHandler((res) => {
+          if (res && res.success) {
+            APP.currentUser.estadoIngreso = res.estadoIngreso;
+            APP.currentUser.estadoIda = res.estadoIda;
+            APP.currentUser.estadoRegreso = res.estadoRegreso;
+            APP.currentUser.habilitadoRifa = res.habilitadoRifa;
+            updatePassBadges(res.estadoIngreso, res.estadoIda, res.estadoRegreso, res.reqTransporte, res.habilitadoRifa);
+            if (showFeedback) showToast("Estado de tu Pase VIP actualizado.", "info");
+          }
+        })
+        .verificarEstado(APP.currentUser.cedula);
+    }
+
+    function handleResendEmail() {
+      if (!APP.currentUser || !HAS_GAS) return;
+      setLoading(true, "Reenviando tu Pase VIP al correo...");
+      google.script.run
+        .withSuccessHandler((res) => {
+          setLoading(false);
+          showToast(res.message, res.success ? "success" : "warning");
+        })
+        .withFailureHandler((err) => {
+          setLoading(false);
+          showToast("No se pudo reenviar: " + err.message, "error");
+        })
+        .reenviarCorreoPase(APP.currentUser.cedula, APP.currentUserUlt4);
+    }
+
+    function logoutUser() {
+      APP.currentUser = null;
+      APP.currentUserUlt4 = "";
+      document.getElementById("login-cedula").value = "";
+      document.getElementById("login-ult4").value = "";
+      showView("view-landing");
+    }
+
+    /**
+     * Genera y descarga una tarjeta VIP HD (PNG) en Canvas — 100% offline-ready!
+     */
+    function downloadPassPNG() {
+      if (!APP.currentUser) return;
+      const reg = APP.currentUser;
+      const qrCanvas = document.querySelector("#pass-qr-container canvas");
+      const qrImg = document.querySelector("#pass-qr-container img");
+      const qrSource = qrCanvas || qrImg;
+      if (!qrSource) return showToast("Espera un segundo mientras se genera el QR.", "warning");
+
+      const W = 900, H = 1420;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      // Fondo azul noche elegante
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#0a182e");
+      bg.addColorStop(0.55, "#132c52");
+      bg.addColorStop(1, "#06101f");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Guirnaldas cálidas decorativas
+      const lights = [[120,90,45],[280,60,30],[450,95,50],[630,65,35],[790,100,48]];
+      lights.forEach(([x,y,r]) => {
+        const g = ctx.createRadialGradient(x, y, 2, x, y, r);
+        g.addColorStop(0, "rgba(255,244,210,0.85)");
+        g.addColorStop(0.45, "rgba(243,217,139,0.28)");
+        g.addColorStop(1, "rgba(243,217,139,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Marco interior dorado
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 3;
+      roundRect(ctx, 42, 42, W - 84, H - 84, 34);
+      ctx.stroke();
+
+      // Encabezado
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#f3d98b";
+      ctx.font = "700 22px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("COMFAMILIAR RISARALDA", W / 2, 128);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 66px 'Cormorant Garamond', Georgia, serif";
+      ctx.fillText("Fiesta Blanca 2026", W / 2, 206);
+
+      ctx.fillStyle = "#dbeafe";
+      ctx.font = "600 24px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("¡Incondicionales con Risaralda!", W / 2, 250);
+
+      // Tarjeta perla central
+      ctx.fillStyle = "#fdfbf7";
+      roundRect(ctx, 84, 295, W - 168, 920, 32);
+      ctx.fill();
+      ctx.strokeStyle = "#e2cfa3";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#8c6a1c";
+      ctx.font = "700 20px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("PASE VIP PERSONAL DE ACCESO", W / 2, 355);
+
+      // Caja blanca QR
+      const qrSize = 420;
+      const qrX = (W - qrSize) / 2;
+      const qrY = 390;
+      ctx.fillStyle = "#ffffff";
+      roundRect(ctx, qrX - 24, qrY - 24, qrSize + 48, qrSize + 48, 24);
+      ctx.fill();
+      ctx.strokeStyle = "#e5dcc8";
+      ctx.stroke();
+      ctx.drawImage(qrSource, qrX, qrY, qrSize, qrSize);
+
+      // Código token
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 18px monospace";
+      ctx.fillText(reg.tokenQR, W / 2, 868);
+
+      // Nombre y datos del colaborador
+      ctx.fillStyle = "#0a182e";
+      ctx.font = "700 36px 'Plus Jakarta Sans', sans-serif";
+      drawWrappedText(ctx, reg.nombre, W / 2, 932, 650, 44);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "600 24px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`C.C. ${reg.cedula}  ·  ${reg.area || "Colaborador"}`, W / 2, 1005);
+
+      // Pill de ruta
+      const rutaLabel = reg.reqTransporte === "SI" ? `🚌 ${reg.ruta}` : "🚗 Ingreso en vehículo particular";
+      ctx.fillStyle = "#eef4fb";
+      roundRect(ctx, 130, 1035, W - 260, 56, 28);
+      ctx.fill();
+      ctx.fillStyle = "#0f3a6d";
+      ctx.font = "700 21px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(rutaLabel.slice(0, 48), W / 2, 1071);
+
+      // Detalles fecha / lugar
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("Viernes 18 de diciembre de 2026 · 5:00 p. m.", W / 2, 1142);
+      ctx.fillStyle = "#64748b";
+      ctx.font = "500 21px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("Expofuturo – Pabellón (Pereira) · Código de vestuario: Fiesta Blanca", W / 2, 1180);
+
+      // Pie
+      ctx.fillStyle = "#f3d98b";
+      ctx.font = "600 20px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("Presenta este pase al ingreso para habilitar tu participación en las rifas", W / 2, 1295);
+
+      const link = document.createElement("a");
+      link.download = `PaseVIP_FiestaBlanca2026_${reg.cedula}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Pase VIP descargado en tu dispositivo.", "success");
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = String(text || "").split(" ");
+      let line = "";
+      let currY = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + " ";
+        if (ctx.measureText(test).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, currY);
+          line = words[i] + " ";
+          currY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line.trim(), x, currY);
+    }
+
+    /**
+     * Genera y descarga archivo .ics (Google Calendar / Apple Calendar / Outlook).
+     */
+    function downloadCalendarICS() {
+      const reg = APP.currentUser;
+      const rutaNote = reg && reg.reqTransporte === "SI" ? `Ruta asignada: ${reg.ruta}` : "Ingreso en vehículo particular";
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Comfamiliar Risaralda//Fiesta Blanca 2026//ES",
+        "BEGIN:VEVENT",
+        "UID:fiesta-blanca-2026-" + (reg ? reg.cedula : "comfamiliar") + "@comfamiliar.com",
+        "DTSTAMP:20261201T150000Z",
+        "DTSTART:20261218T220000Z",
+        "DTEND:20261219T070000Z",
+        "SUMMARY:🤍 Fiesta Blanca 2026 - Comfamiliar Risaralda",
+        "LOCATION:Expofuturo Pabellón, Pereira, Risaralda",
+        `DESCRIPTION:Fiesta de Fin de Año Colaboradores Comfamiliar Risaralda (¡Incondicionales con Risaralda!).\\nCódigo de vestuario: Fiesta Blanca.\\n${rutaNote}\\nRecuerda llevar tu Pase VIP QR para ingresar y participar en las rifas.`,
+        "BEGIN:VALARM",
+        "TRIGGER:-PT2H",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:¡Hoy es Fiesta Blanca 2026! Prepara tu Pase VIP QR.",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Fiesta_Blanca_2026_Comfamiliar.ics";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Evento agregado: abre el archivo .ics para guardarlo en tu calendario.", "success");
+    }
+
+    // =========================================================================
+    // STAFF CONTROL — ESCÁNER MODO CONCIERTO + MANUAL + CONTINGENCIA
+    // =========================================================================
+    function openStaffModal() {
+      document.getElementById("staffModal").classList.remove("hidden");
+      if (APP.staffRole) {
+        document.getElementById("staff-login").classList.add("hidden");
+        document.getElementById("staff-panel").classList.remove("hidden");
+        switchStaffTab("scan");
+      } else {
+        document.getElementById("staff-login").classList.remove("hidden");
+        document.getElementById("staff-panel").classList.add("hidden");
+        setTimeout(() => document.getElementById("staffPass").focus(), 100);
+      }
+    }
+
+    function closeStaffModal() {
+      stopScanner();
+      document.getElementById("staffModal").classList.add("hidden");
+    }
+
+    function loginStaff() {
+      const pass = document.getElementById("staffPass").value;
+      if (!pass) return showToast("Ingresa la contraseña.", "warning");
+      if (!HAS_GAS) return showToast("Despliega en Google Apps Script para iniciar sesión Staff.", "info");
+
+      setLoading(true, "Validando credenciales...");
+      google.script.run
+        .withSuccessHandler((res) => {
+          setLoading(false);
+          if (res && res.authorized) {
+            APP.staffPass = pass;
+            APP.staffRole = res.role;
+            document.getElementById("staff-login").classList.add("hidden");
+            document.getElementById("staff-panel").classList.remove("hidden");
+            document.getElementById("staff-role-badge").textContent = res.role;
+
+            if (res.counters) {
+              document.getElementById("staff-live-in").textContent = res.counters.ingresados || 0;
+              document.getElementById("staff-live-tot").textContent = res.counters.inscritos || 0;
+            }
+
+            const isSup = res.role === "SUPERVISOR";
+            document.getElementById("btn-open-raffle").classList.toggle("hidden", !isSup);
+            document.getElementById("tab-btn-contingencia").classList.toggle("hidden", !isSup);
+            document.getElementById("btn-export-asistentes").classList.toggle("hidden", !isSup);
+            document.getElementById("btn-export-todos").classList.toggle("hidden", !isSup);
+
+            setScanMode("INGRESO");
+            switchStaffTab("scan");
+          } else {
+            showToast((res && res.message) || "Contraseña incorrecta.", "error");
+          }
+        })
+        .withFailureHandler((err) => {
+          setLoading(false);
+          showToast("Error: " + err.message, "error");
+        })
+        .autenticarStaff(pass);
+    }
+
+    function switchStaffTab(tab) {
+      ["scan", "manual", "contingencia"].forEach(t => {
+        document.getElementById("staff-tab-" + t).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById("tab-btn-" + t);
+        if (btn) {
+          btn.className = (t === tab)
+            ? "py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition"
+            : "py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition" + (t === "contingencia" && APP.staffRole !== "SUPERVISOR" ? " hidden" : "");
+        }
+      });
+
+      if (tab !== "scan") {
+        stopScanner();
+      } else {
+        setTimeout(() => {
+          const qi = document.getElementById("quick-scan-input");
+          if (qi) qi.focus();
+        }, 120);
+      }
+    }
+
+    function setScanMode(mode) {
+      APP.scanMode = mode;
+      const styles = {
+        INGRESO: "bg-emerald-600 border-emerald-300 text-white",
+        TRANSPORTE_IDA: "bg-sky-600 border-sky-300 text-white",
+        TRANSPORTE_REGRESO: "bg-indigo-600 border-indigo-300 text-white"
+      };
+      ["INGRESO", "TRANSPORTE_IDA", "TRANSPORTE_REGRESO"].forEach(m => {
+        const el = document.getElementById("mode-" + m);
+        el.className = "py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition " +
+          (m === mode ? styles[m] : "bg-slate-800 border-slate-700 text-slate-300");
+      });
+      const labelMap = { INGRESO: "INGRESO EXPOFUTURO", TRANSPORTE_IDA: "BUS IDA", TRANSPORTE_REGRESO: "BUS REGRESO" };
+      document.getElementById("scan-status-bar").innerHTML = `Modo <strong>${labelMap[mode]}</strong> activo. Listo para escanear.`;
+    }
+
+    function toggleLiveCamera() {
+      if (APP.scannerRunning) {
+        stopScanner();
+      } else {
+        startLiveCamera();
+      }
+    }
+
+    async function startLiveCamera(preferredDeviceId) {
+      const statusBar = document.getElementById("scan-status-bar");
+      const helpBox = document.getElementById("camera-help-box");
+      const helpReason = document.getElementById("camera-help-reason");
+      const btnCam = document.getElementById("btn-toggle-cam");
+
+      helpBox.classList.add("hidden");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        helpReason.textContent = "Este navegador o vista embebida no expone acceso a cámara en vivo (mediaDevices no disponible).";
+        helpBox.classList.remove("hidden");
+        statusBar.innerHTML = "Usa <strong>📸 Escanear con Foto</strong> o el lector rápido.";
+        return;
+      }
+
+      statusBar.innerHTML = "⏳ Solicitando permiso de cámara...";
+
+      try {
+        // 1. Forzar solicitud de permiso directamente dentro del gesto de clic del usuario
+        if (!preferredDeviceId) {
+          const testStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } }
+          });
+          testStream.getTracks().forEach(t => t.stop());
+        }
+
+        // 2. Detener instancia previa si existía
+        await stopScanner();
+
+        // 3. Listar cámaras disponibles y priorizar cámara trasera
+        const devices = await Html5Qrcode.getCameras();
+        const camSel = document.getElementById("camera-select");
+        camSel.innerHTML = "";
+        let targetConfig = { facingMode: "environment" };
+
+        if (devices && devices.length > 0) {
+          devices.forEach((d, idx) => {
+            const opt = document.createElement("option");
+            opt.value = d.id;
+            opt.textContent = d.label || `Cámara ${idx + 1}`;
+            camSel.appendChild(opt);
+          });
+
+          if (preferredDeviceId) {
+            targetConfig = preferredDeviceId;
+            camSel.value = preferredDeviceId;
+          } else {
+            const backCam = devices.find(d => /back|rear|trasera|environment/i.test(d.label || ""));
+            const chosen = backCam || devices[devices.length - 1];
+            targetConfig = chosen.id;
+            camSel.value = chosen.id;
+          }
+          document.getElementById("camera-controls-active").classList.remove("hidden");
+        }
+
+        // 4. Iniciar lector directo Html5Qrcode (sin widget Html5QrcodeScanner)
+        document.getElementById("reader").innerHTML = "";
+        APP.scanner = new Html5Qrcode("reader");
+        await APP.scanner.start(
+          targetConfig,
+          { fps: 12, qrbox: { width: 220, height: 220 }, aspectRatio: 1.0 },
+          onQrScanned,
+          () => {}
+        );
+
+        APP.scannerRunning = true;
+        APP.isProcessingScan = false;
+        btnCam.innerHTML = "<span>⏹️ Detener Cámara</span>";
+        statusBar.innerHTML = `📷 Cámara activa (<strong>${APP.scanMode}</strong>). Apunta al código QR.`;
+      } catch (err) {
+        APP.scannerRunning = false;
+        btnCam.innerHTML = "<span>📷 Activar Cámara en Vivo</span>";
+        document.getElementById("camera-controls-active").classList.add("hidden");
+
+        const errMsg = String((err && (err.message || err.name)) || err || "Permiso denegado");
+        let friendly = `Detalle técnico: ${errMsg}`;
+        if (/NotAllowed|Permission|denied|dismissed/i.test(errMsg)) {
+          friendly = IS_GAS_IFRAME
+            ? "Estás usando la URL directa de Google Apps Script, cuyo iframe bloquea la cámara en vivo. Abre la versión hospedada en HTTPS propio (carpeta web_deploy en Netlify / GitHub Pages) para escaneo en vivo."
+            : "Permiso de cámara denegado en el navegador. Toca el ícono de candado junto a la URL → Cámara → Permitir y recarga.";
+        } else if (/NotFound|DevicesNotFound/i.test(errMsg)) {
+          friendly = "No se detectó ninguna cámara disponible en este dispositivo.";
+        } else if (/NotReadable|TrackStart/i.test(errMsg)) {
+          friendly = "La cámara está siendo usada por otra aplicación.";
+        }
+        helpReason.textContent = friendly;
+        helpBox.classList.remove("hidden");
+        statusBar.innerHTML = "⚠️ Cámara en vivo no disponible. Usa <strong>📸 Escanear con Foto</strong> o la entrada rápida.";
+      }
+    }
+
+    function switchCameraDevice() {
+      const id = document.getElementById("camera-select").value;
+      if (id) startLiveCamera(id);
+    }
+
+    async function stopScanner() {
+      if (APP.scanner && APP.scannerRunning) {
+        try { await APP.scanner.stop(); } catch (_) {}
+        try { APP.scanner.clear(); } catch (_) {}
+      }
+      APP.scannerRunning = false;
+      APP.isProcessingScan = false;
+      const btnCam = document.getElementById("btn-toggle-cam");
+      if (btnCam) btnCam.innerHTML = "<span>📷 Activar Cámara en Vivo</span>";
+      const ctrl = document.getElementById("camera-controls-active");
+      if (ctrl) ctrl.classList.add("hidden");
+      const readerEl = document.getElementById("reader");
+      if (readerEl) readerEl.innerHTML = "Toca «📷 Activar Cámara en Vivo» o «📸 Escanear con Foto» para leer un Pase VIP.";
+    }
+
+    /**
+     * Respaldo 100% inmune a bloqueos de iframe: abre la cámara nativa del celular y decodifica el QR de la foto.
+     */
+    async function handleQrPhotoFile(event) {
+      const input = event.target;
+      const file = input.files && input.files[0];
+      if (!file) return;
+
+      const statusBar = document.getElementById("scan-status-bar");
+      statusBar.innerHTML = "⏳ Leyendo código QR de la foto...";
+      setLoading(true, "Decodificando QR de la foto...");
+
+      try {
+        const fileScanner = new Html5Qrcode("qr-file-helper");
+        const decodedText = await fileScanner.scanFile(file, false);
+        try { fileScanner.clear(); } catch (_) {}
+        setLoading(false);
+        processDecodedQr(decodedText, false);
+      } catch (err) {
+        setLoading(false);
+        playTone("error");
+        statusBar.innerHTML = "❌ No se detectó un QR nítido en la foto. Acércate un poco más e intenta de nuevo.";
+        showToast("No pudimos leer el QR en esa foto. Asegúrate de enfocarlo bien.", "warning");
+      } finally {
+        input.value = "";
+      }
+    }
+
+    /**
+     * Entrada rápida compatible con lectores QR USB / Bluetooth o digitación rápida de cédula.
+     */
+    function submitQuickScan() {
+      const input = document.getElementById("quick-scan-input");
+      const val = String(input.value || "").trim();
+      if (!val) return;
+      input.value = "";
+      processDecodedQr(val, false);
+      setTimeout(() => input.focus(), 120);
+    }
+
+    function onQrScanned(decodedText) {
+      if (APP.isProcessingScan) return;
+      APP.isProcessingScan = true;
+      if (APP.scanner && APP.scannerRunning) {
+        try { APP.scanner.pause(true); } catch (_) {}
+      }
+      processDecodedQr(decodedText, true);
+    }
+
+    function processDecodedQr(decodedText, fromCamera) {
+      const statusBar = document.getElementById("scan-status-bar");
+      statusBar.innerHTML = "⏳ Validando código QR...";
+
+      google.script.run
+        .withSuccessHandler((res) => {
+          handleScanResult(res, fromCamera);
+        })
+        .withFailureHandler((err) => {
+          handleScanResult({ success: false, status: "ERROR", message: "Error de red: " + err.message }, fromCamera);
+        })
+        .procesarEscaneo(decodedText, APP.scanMode, APP.staffPass);
+    }
+
+    function handleScanResult(res, fromCamera) {
+      const ok = Boolean(res && res.success);
+      const isDup = res && res.status === "DUPLICATE";
+
+      // Sonido sintetizado + vibración háptica (Modo Concierto)
+      playTone(ok ? "success" : (isDup ? "warning" : "error"));
+      if (navigator.vibrate) {
+        navigator.vibrate(ok ? [80] : (isDup ? [120, 80, 120] : [260]));
+      }
+
+      // Overlay pantalla completa
+      showFlashOverlay(
+        ok ? "success" : (isDup ? "warning" : "error"),
+        ok ? (res.tipo === "INGRESO" ? "¡Bienvenido/a!" : "Autorizado") : (isDup ? "Ya Registrado" : "No Autorizado"),
+        res.colaborador ? res.colaborador.nombre : "",
+        res.message
+      );
+
+      // Actualizar contadores e historial local
+      if (ok) {
+        APP.localScanCount++;
+        document.getElementById("local-scan-count").textContent = APP.localScanCount;
+        if (res.tipo === "INGRESO") {
+          const liveEl = document.getElementById("staff-live-in");
+          liveEl.textContent = parseInt(liveEl.textContent || "0", 10) + 1;
+        }
+      }
+
+      APP.recentScans.unshift({
+        ok,
+        isDup,
+        name: res.colaborador ? res.colaborador.nombre : "Código",
+        msg: res.message,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      APP.recentScans = APP.recentScans.slice(0, 6);
+      renderRecentScans();
+
+      clearTimeout(APP.flashTimeout);
+      APP.flashTimeout = setTimeout(() => {
+        dismissFlashOverlay();
+      }, fromCamera ? 2100 : 1800);
+    }
+
+    function showFlashOverlay(variant, title, name, detail) {
+      const ov = document.getElementById("scanFlashOverlay");
+      const bgMap = {
+        success: "bg-emerald-600/95",
+        warning: "bg-amber-600/95",
+        error: "bg-red-700/95"
+      };
+      const iconMap = { success: "✅", warning: "⚠️", error: "⛔" };
+
+      ov.className = "flash-overlay " + (bgMap[variant] || bgMap.error);
+      document.getElementById("flash-icon").textContent = iconMap[variant] || "ℹ️";
+      document.getElementById("flash-title").textContent = title;
+      document.getElementById("flash-name").textContent = name;
+      document.getElementById("flash-detail").textContent = detail;
+    }
+
+    function dismissFlashOverlay() {
+      clearTimeout(APP.flashTimeout);
+      document.getElementById("scanFlashOverlay").classList.add("hidden");
+      APP.isProcessingScan = false;
+      if (APP.scanner && APP.scannerRunning) {
+        try { APP.scanner.resume(); } catch (_) {}
+      }
+      document.getElementById("scan-status-bar").innerHTML = `Listo para el siguiente escaneo (<strong>${APP.scanMode}</strong>).`;
+    }
+
+    function renderRecentScans() {
+      const box = document.getElementById("recent-scans-list");
+      box.innerHTML = APP.recentScans.map(s => {
+        const dot = s.ok ? "text-emerald-400" : (s.isDup ? "text-amber-300" : "text-red-400");
+        return `<div class="flex items-center justify-between gap-2 border-b border-white/5 pb-1">
+          <span class="truncate"><strong class="${dot}">${s.ok ? "✓" : "!"}</strong> ${escapeHtml(s.name)}</span>
+          <span class="text-[10px] text-slate-400 shrink-0">${s.time}</span>
+        </div>`;
+      }).join("");
+    }
+
+    // Búsqueda Manual (Plan B)
+    function runManualSearch() {
+      const q = document.getElementById("manual-query").value.trim();
+      if (q.length < 2) return showToast("Escribe al menos 2 caracteres.", "warning");
+
+      const box = document.getElementById("manual-results");
+      box.innerHTML = '<p class="text-xs text-amber-200 text-center py-4">Buscando...</p>';
+
+      google.script.run
+        .withSuccessHandler((res) => {
+          if (!res || !res.success) {
+            box.innerHTML = `<p class="text-xs text-red-400 text-center py-4">${escapeHtml((res && res.message) || "Error")}</p>`;
+            return;
+          }
+          if (res.results.length === 0) {
+            box.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">No se encontraron inscritos con ese criterio.</p>';
+            return;
+          }
+          box.innerHTML = res.results.map(r => {
+            const inOk = r.estadoIngreso.includes("INGRESADO");
+            const idaOk = r.estadoIda.includes("ABORDADO");
+            const regOk = r.estadoRegreso.includes("ABORDADO");
+            return `
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-2">
+                <div class="flex justify-between items-start gap-2">
+                  <div>
+                    <p class="text-sm font-bold text-white leading-tight">${escapeHtml(r.nombre)}</p>
+                    <p class="text-[11px] text-slate-300">C.C. ${escapeHtml(r.cedula)} · ${escapeHtml(r.area)}</p>
+                    <p class="text-[11px] text-amber-200/80">${r.reqTransporte === "SI" ? ("🚌 " + escapeHtml(r.ruta)) : "🚗 Particular"}</p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button onclick="manualAction('${r.cedula}','INGRESO')" ${inOk ? "disabled" : ""}
+                    class="py-1.5 px-2 rounded-lg text-[11px] font-bold ${inOk ? "bg-emerald-900/50 text-emerald-300 border border-emerald-500/40" : "bg-emerald-600 hover:bg-emerald-500 text-white"}">
+                    ${inOk ? "Ingresó ✓" : "Marcar Ingreso"}
+                  </button>
+                  <button onclick="manualAction('${r.cedula}','TRANSPORTE_IDA')" ${(r.reqTransporte !== "SI" || idaOk) ? "disabled" : ""}
+                    class="py-1.5 px-2 rounded-lg text-[11px] font-bold ${r.reqTransporte !== "SI" ? "bg-slate-800 text-slate-500" : (idaOk ? "bg-sky-900/50 text-sky-300 border border-sky-500/40" : "bg-sky-600 hover:bg-sky-500 text-white")}">
+                    ${r.reqTransporte !== "SI" ? "Sin Bus" : (idaOk ? "Ida ✓" : "Bus Ida")}
+                  </button>
+                  <button onclick="manualAction('${r.cedula}','TRANSPORTE_REGRESO')" ${(r.reqTransporte !== "SI" || regOk) ? "disabled" : ""}
+                    class="py-1.5 px-2 rounded-lg text-[11px] font-bold ${r.reqTransporte !== "SI" ? "bg-slate-800 text-slate-500" : (regOk ? "bg-indigo-900/50 text-indigo-300 border border-indigo-500/40" : "bg-indigo-600 hover:bg-indigo-500 text-white")}">
+                    ${r.reqTransporte !== "SI" ? "Sin Bus" : (regOk ? "Regreso ✓" : "Regreso")}
+                  </button>
+                </div>
+              </div>`;
+          }).join("");
+        })
+        .buscarColaboradoresStaff(q, APP.staffPass);
+    }
+
+    function manualAction(cedula, tipo) {
+      setLoading(true, "Registrando " + tipo + "...");
+      google.script.run
+        .withSuccessHandler((res) => {
+          setLoading(false);
+          handleScanResult(res, false);
+          clearTimeout(APP.flashTimeout);
+          APP.flashTimeout = setTimeout(dismissFlashOverlay, 1700);
+          runManualSearch();
+        })
+        .withFailureHandler((err) => {
+          setLoading(false);
+          showToast("Error: " + err.message, "error");
+        })
+        .procesarEscaneo(cedula, tipo, APP.staffPass);
+    }
+
+    // Contingencia en Puerta (Supervisor)
+    function toggleContRuta() {
+      const v = document.getElementById("cont-req-trans").value;
+      document.getElementById("cont-ruta").classList.toggle("hidden", v !== "SI");
+    }
+
+    function handleContingenciaSubmit(e) {
+      e.preventDefault();
+      const payload = {
+        cedula: document.getElementById("cont-cedula").value.replace(/\D/g, ""),
+        celular: document.getElementById("cont-celular").value.replace(/\D/g, ""),
+        email: document.getElementById("cont-email").value.trim(),
+        reqTransporte: document.getElementById("cont-req-trans").value,
+        ruta: document.getElementById("cont-ruta").value
+      };
+      setLoading(true, "Validando en Empleados y registrando ingreso...");
+      google.script.run
+        .withSuccessHandler((res) => {
+          setLoading(false);
+          if (res && res.success) {
+            playTone("success");
+            showToast(res.message, "success");
+            document.getElementById("cont-cedula").value = "";
+            document.getElementById("cont-celular").value = "";
+            document.getElementById("cont-email").value = "";
+            const liveEl = document.getElementById("staff-live-in");
+            liveEl.textContent = parseInt(liveEl.textContent || "0", 10) + 1;
+          } else {
+            playTone("error");
+            showToast((res && res.message) || "No se pudo registrar contingencia.", "error");
+          }
+        })
+        .withFailureHandler((err) => {
+          setLoading(false);
+          showToast("Error: " + err.message, "error");
+        })
+        .registrarContingenciaPuerta(payload, APP.staffPass);
+    }
+
+    // =========================================================================
+    // CENTRO DE MANDO — ANALYTICS 2026
+    // =========================================================================
+    function openStatsFromStaff() {
+      closeStaffModal();
+      showFullView("view-stats");
+      loadStats();
+    }
+
+    function loadStats() {
+      setLoading(true, "Cargando analítica en tiempo real...");
+      google.script.run
+        .withSuccessHandler((res) => {
+          setLoading(false);
+          if (!res || !res.success) {
+            return showToast((res && res.message) || "Error cargando datos.", "error");
+          }
+          APP.statsData = res.data || [];
+          APP.statsMeta = res;
+          document.getElementById("stats-updated").textContent = res.timestamp || "--";
+          initStatsFilters();
+          updateDashboard();
+        })
+        .withFailureHandler((err) => {
+          setLoading(false);
+          showToast("Error: " + err.message, "error");
+        })
+        .getDashboardStats(APP.staffPass);
+    }
+
+    function initStatsFilters() {
+      const areas = [...new Set(APP.statsData.map(d => d.a))].sort();
+      const rutas = [...new Set(APP.statsData.map(d => d.r))].sort();
+
+      const selArea = document.getElementById("statsFilterArea");
+      const prevA = selArea.value;
+      selArea.innerHTML = '<option value="TODOS">Todas las Áreas</option>';
+      areas.forEach(a => {
+        const o = document.createElement("option");
+        o.value = a; o.textContent = a;
+        selArea.appendChild(o);
+      });
+      if (areas.includes(prevA)) selArea.value = prevA;
+
+      const selRuta = document.getElementById("statsFilterRuta");
+      const prevR = selRuta.value;
+      selRuta.innerHTML = '<option value="TODOS">Todas las Rutas</option>';
+      rutas.forEach(r => {
+        const o = document.createElement("option");
+        o.value = r; o.textContent = r;
+        selRuta.appendChild(o);
+      });
+      if (rutas.includes(prevR)) selRuta.value = prevR;
+    }
+
+    function updateDashboard() {
+      const fArea = document.getElementById("statsFilterArea").value;
+      const fRuta = document.getElementById("statsFilterRuta").value;
+
+      const rows = APP.statsData.filter(d =>
+        (fArea === "TODOS" || d.a === fArea) &&
+        (fRuta === "TODOS" || d.r === fRuta)
+      );
+
+      const total = rows.length;
+      const ingresos = rows.filter(d => d.i === 1).length;
+      const solTrans = rows.filter(d => d.rt === 1).length;
+      const ida = rows.filter(d => d.ti === 1).length;
+      const regreso = rows.filter(d => d.tr === 1).length;
+      const pct = total > 0 ? Math.round((ingresos / total) * 100) : 0;
+
+      document.getElementById("kpi-total").textContent = total;
+      const base = APP.statsMeta.totalEmpleadosBase || 0;
+      document.getElementById("kpi-cobertura").textContent = base > 0 ? `${Math.round((APP.statsData.length / base) * 100)}% de planta (${base})` : "Base activa";
+      document.getElementById("kpi-ingreso").textContent = ingresos;
+      document.getElementById("kpi-percent").textContent = pct + "%";
+      document.getElementById("kpi-ida").textContent = ida;
+      document.getElementById("kpi-soltrans").textContent = `de ${solTrans} solicitados`;
+      document.getElementById("kpi-regreso").textContent = regreso;
+      document.getElementById("kpi-rifas").textContent = APP.statsMeta.ganadoresConfirmados || 0;
+
+      renderChartAreaCompare(rows);
+      renderChartRutas(rows);
+      renderChartLlegadas(rows);
+      renderChartVinculacion(rows);
+      renderChartProcesos(rows);
+    }
+
+    function mountChart(key, selector, options) {
+      if (APP.charts[key]) {
+        try { APP.charts[key].destroy(); } catch (_) {}
+      }
+      const el = document.querySelector(selector);
+      el.innerHTML = "";
+      APP.charts[key] = new ApexCharts(el, options);
+      APP.charts[key].render();
+    }
+
+    function renderChartAreaCompare(rows) {
+      const map = {};
+      rows.forEach(d => {
+        if (!map[d.a]) map[d.a] = { ins: 0, in: 0 };
+        map[d.a].ins++;
+        if (d.i === 1) map[d.a].in++;
+      });
+      const keys = Object.keys(map).sort((a, b) => map[b].ins - map[a].ins).slice(0, 12);
+
+      mountChart("area", "#chart-area-compare", {
+        chart: { type: "bar", height: 310, toolbar: { show: false }, foreColor: "#cbd5e1", background: "transparent" },
+        series: [
+          { name: "Inscritos", data: keys.map(k => map[k].ins) },
+          { name: "Asistentes", data: keys.map(k => map[k].in) }
+        ],
+        xaxis: { categories: keys },
+        colors: ["#64748b", "#34d399"],
+        plotOptions: { bar: { borderRadius: 5, columnWidth: "62%" } },
+        dataLabels: { enabled: false },
+        theme: { mode: "dark" },
+        legend: { position: "top" }
+      });
+    }
+
+    function renderChartRutas(rows) {
+      const map = {};
+      rows.filter(d => d.rt === 1).forEach(d => {
+        if (!map[d.r]) map[d.r] = { sol: 0, ida: 0, reg: 0 };
+        map[d.r].sol++;
+        if (d.ti === 1) map[d.r].ida++;
+        if (d.tr === 1) map[d.r].reg++;
+      });
+      const keys = Object.keys(map).sort();
+
+      mountChart("rutas", "#chart-rutas", {
+        chart: { type: "bar", height: 310, toolbar: { show: false }, foreColor: "#cbd5e1", background: "transparent" },
+        series: [
+          { name: "Solicitados", data: keys.map(k => map[k].sol) },
+          { name: "Abordaje Ida", data: keys.map(k => map[k].ida) },
+          { name: "Abordaje Regreso", data: keys.map(k => map[k].reg) }
+        ],
+        xaxis: { categories: keys.length ? keys : ["Sin solicitudes"] },
+        colors: ["#f3d98b", "#38bdf8", "#818cf8"],
+        plotOptions: { bar: { borderRadius: 5, columnWidth: "65%" } },
+        dataLabels: { enabled: true, style: { fontSize: "10px" } },
+        theme: { mode: "dark" },
+        legend: { position: "top" }
+      });
+    }
+
+    function renderChartLlegadas(rows) {
+      const slots = [
+        "4:30 PM", "5:00 PM", "5:30 PM", "6:00 PM", "6:30 PM",
+        "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM", "9:30 PM", "10:00 PM"
+      ];
+      const counts = {};
+      slots.forEach(s => counts[s] = 0);
+      rows.filter(d => d.i === 1 && d.s).forEach(d => {
+        if (counts[d.s] !== undefined) counts[d.s]++;
+        else counts[d.s] = 1;
+      });
+      const labels = Object.keys(counts);
+
+      mountChart("llegadas", "#chart-llegadas", {
+        chart: { type: "area", height: 290, toolbar: { show: false }, foreColor: "#cbd5e1", background: "transparent" },
+        series: [{ name: "Ingresos registrados", data: labels.map(l => counts[l]) }],
+        xaxis: { categories: labels },
+        colors: ["#f3d98b"],
+        stroke: { curve: "smooth", width: 3 },
+        fill: { type: "gradient", gradient: { opacityFrom: 0.55, opacityTo: 0.05 } },
+        dataLabels: { enabled: false },
+        theme: { mode: "dark" }
+      });
+    }
+
+    function renderChartVinculacion(rows) {
+      const map = {};
+      rows.forEach(d => { map[d.v] = (map[d.v] || 0) + 1; });
+      const labels = Object.keys(map);
+      mountChart("vinc", "#chart-vinculacion", {
+        chart: { type: "donut", height: 290, foreColor: "#e2e8f0", background: "transparent" },
+        series: labels.length ? labels.map(l => map[l]) : [1],
+        labels: labels.length ? labels : ["Sin datos"],
+        colors: ["#f3d98b", "#38bdf8", "#34d399", "#a78bfa", "#fb7185"],
+        theme: { mode: "dark" },
+        legend: { position: "bottom" }
+      });
+    }
+
+    function renderChartProcesos(rows) {
+      const map = {};
+      rows.filter(d => d.i === 1).forEach(d => { map[d.p] = (map[d.p] || 0) + 1; });
+      const arr = Object.keys(map).map(k => ({ k, v: map[k] })).sort((a, b) => b.v - a.v).slice(0, 10);
+
+      mountChart("proc", "#chart-proceso", {
+        chart: { type: "bar", height: 300, toolbar: { show: false }, foreColor: "#cbd5e1", background: "transparent" },
+        series: [{ name: "Asistentes", data: arr.map(x => x.v) }],
+        xaxis: { categories: arr.map(x => x.k) },
+        colors: ["#d4af37"],
+        plotOptions: { bar: { horizontal: true, borderRadius: 4 } },
+        theme: { mode: "dark" }
+      });
+    }
+
+    function exportCSV(soloAsistentes) {
+      setLoading(true, "Generando archivo CSV...");
+      google.script.run
+        .withSuccessHandler((res) => {
+          setLoading(false);
+          if (!res || !res.success) return showToast((res && res.message) || "No se pudo exportar.", "error");
+          const blob = new Blob([res.csv], { type: "text/csv;charset=utf-8;" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = res.filename;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast(`Exportados ${res.count} registros (${res.filename}).`, "success");
+        })
+        .withFailureHandler((err) => {
+          setLoading(false);
+          showToast("Error al exportar: " + err.message, "error");
+        })
+        .exportarAsistentesCSV(soloAsistentes, APP.staffPass);
+    }
+
+    // =========================================================================
+    // GRAN SORTEO / RIFAS EN VIVO (CONECTADO AL CHECK-IN)
+    // =========================================================================
+    function openRaffleFromStaff() {
+      if (APP.staffRole !== "SUPERVISOR") {
+        return showToast("Solo el Supervisor / Comité puede operar el sorteo.", "warning");
+      }
+      closeStaffModal();
+      showFullView("view-raffle");
+      loadRaffleData();
+    }
+
+    function loadRaffleData() {
+      setLoading(true, "Sincronizando urna digital con ingresos confirmados...");
+      google.script.run
+        .withSuccessHandler((res) => {
+          setLoading(false);
+          if (!res || !res.success) return showToast((res && res.message) || "Error cargando sorteo.", "error");
+          APP.raffleEligible = res.elegibles || [];
+          APP.raffleHistory = res.historial || [];
+          document.getElementById("raffle-eligible-count").textContent = APP.raffleEligible.length;
+          renderRaffleHistory();
+        })
+        .withFailureHandler((err) => {
+          setLoading(false);
+          showToast("Error: " + err.message, "error");
+        })
+        .obtenerDatosRifa(APP.staffPass);
+    }
+
+    function iniciarSorteo() {
+      if (APP.isSpinning) return;
+      const qty = parseInt(document.getElementById("raffle-qty").value, 10) || 1;
+      if (APP.raffleEligible.length === 0) {
+        return showToast("No hay asistentes elegibles disponibles en la urna.", "warning");
+      }
+      if (APP.raffleEligible.length < qty) {
+        return showToast(`Solo quedan ${APP.raffleEligible.length} elegibles en la urna.`, "warning");
+      }
+
+      APP.isSpinning = true;
+      APP.pendingWinners = [];
+      document.getElementById("btn-spin-raffle").disabled = true;
+      document.getElementById("raffle-actions").classList.add("hidden");
+      document.getElementById("raffle-multi-box").classList.add("hidden");
+      document.getElementById("raffle-single-box").classList.remove("hidden");
+      document.getElementById("raffle-stage-label").textContent = "✨ SORTEANDO ENTRE ASISTENTES EN EXPOFUTURO... ✨";
+
+      const nameEl = document.getElementById("raffle-display-name");
+      const subEl = document.getElementById("raffle-display-sub");
+
+      // Selección aleatoria criptográfica Fisher-Yates sin reemplazo
+      const pool = [...APP.raffleEligible];
+      const selected = [];
+      for (let i = 0; i < qty; i++) {
+        const randIdx = cryptoRandInt(pool.length);
+        selected.push(pool.splice(randIdx, 1)[0]);
+      }
+
+      // Animación tipo ruleta con desaceleración
+      let step = 0;
+      const totalSteps = 28;
+      function spinFrame() {
+        step++;
+        const sample = APP.raffleEligible[Math.floor(Math.random() * APP.raffleEligible.length)];
+        nameEl.textContent = sample.nombre;
+        subEl.textContent = sample.area + (sample.proceso ? " · " + sample.proceso : "");
+        playTone("tick");
+
+        if (step < totalSteps) {
+          const delay = 55 + Math.pow(step / totalSteps, 2.2) * 260;
+          setTimeout(spinFrame, delay);
+        } else {
+          APP.isSpinning = false;
+          APP.pendingWinners = selected;
+          document.getElementById("btn-spin-raffle").disabled = false;
+          document.getElementById("raffle-stage-label").textContent =
+            qty === 1 ? "🏆 ¡FELICITACIONES GANADOR(A)! 🏆" : `🏆 ¡${qty} GANADORES SELECCIONADOS! 🏆`;
+
+          if (qty === 1) {
+            const w = selected[0];
+            nameEl.textContent = w.nombre;
+            subEl.textContent = `${w.area}${w.proceso ? " · " + w.proceso : ""} · C.C. ***${w.cedula.slice(-4)}`;
+          } else {
+            document.getElementById("raffle-single-box").classList.add("hidden");
+            const multi = document.getElementById("raffle-multi-box");
+            multi.innerHTML = selected.map((w, idx) => `
+              <div class="rounded-2xl bg-white/10 border border-amber-300/45 p-3">
+                <div class="text-[10px] font-bold text-amber-300 uppercase">Ganador #${idx + 1}</div>
+                <div class="text-sm font-extrabold text-white leading-snug mt-0.5">${escapeHtml(w.nombre)}</div>
+                <div class="text-[11px] text-blue-100/80">${escapeHtml(w.area)} · ***${w.cedula.slice(-4)}</div>
+              </div>`).join("");
+            multi.classList.remove("hidden");
+          }
+
+          document.getElementById("raffle-actions").classList.remove("hidden");
+          playTone("fanfare");
+          launchConfetti();
+        }
+      }
+      spinFrame();
+    }
+
+    function guardarResultadoRifa(estado) {
+      if (!APP.pendingWinners.length) return;
+      const ronda = document.getElementById("raffle-round").value.trim() || "Ronda General";
+
+      setLoading(true, "Guardando acta de sorteo...");
+      google.script.run
+        .withSuccessHandler((res) => {
+          setLoading(false);
+          if (res && res.success) {
+            showToast(res.message, estado === "CONFIRMADO" ? "success" : "warning");
+            APP.pendingWinners = [];
+            document.getElementById("raffle-actions").classList.add("hidden");
+            loadRaffleData();
+          } else {
+            showToast((res && res.message) || "Error al guardar.", "error");
+          }
+        })
+        .withFailureHandler((err) => {
+          setLoading(false);
+          showToast("Error: " + err.message, "error");
+        })
+        .registrarGanadoresRifa(APP.pendingWinners, ronda, estado, APP.staffPass);
+    }
+
+    function renderRaffleHistory() {
+      const box = document.getElementById("raffle-history-list");
+      document.getElementById("raffle-history-count").textContent = `${APP.raffleHistory.length} registros`;
+      if (!APP.raffleHistory.length) {
+        box.innerHTML = '<p class="text-xs text-slate-400 italic">Aún no se han registrado ganadores.</p>';
+        return;
+      }
+      box.innerHTML = APP.raffleHistory.map(h => {
+        const badge = h.estado === "CONFIRMADO"
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">CONFIRMADO</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">AUSENTE</span>';
+        return `<div class="flex items-center justify-between gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs">
+          <div>
+            <p class="font-bold text-white">${escapeHtml(h.nombre)} <span class="text-slate-400 font-normal">(${escapeHtml(h.area)})</span></p>
+            <p class="text-[10px] text-amber-200/80">${escapeHtml(h.ronda)} · ${escapeHtml(h.fechaHora)}</p>
+          </div>
+          ${badge}
+        </div>`;
+      }).join("");
+    }
+
+    function cryptoRandInt(max) {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return arr[0] % max;
+      }
+      return Math.floor(Math.random() * max);
+    }
+
+    // =========================================================================
+    // SONIDOS WEB AUDIO API + CONFETI DORADO & BLANCO
+    // =========================================================================
+    let audioCtx = null;
+    function playTone(kind) {
+      try {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const beep = (freq, start, dur, type = "sine", vol = 0.14) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now + start);
+          gain.gain.setValueAtTime(vol, now + start);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + start);
+          osc.stop(now + start + dur);
+        };
+
+        if (kind === "success") { beep(880, 0, 0.12); beep(1174, 0.1, 0.18); }
+        else if (kind === "warning") { beep(440, 0, 0.12, "triangle"); beep(370, 0.15, 0.18, "triangle"); }
+        else if (kind === "error") { beep(220, 0, 0.28, "sawtooth", 0.12); }
+        else if (kind === "tick") { beep(640, 0, 0.03, "sine", 0.05); }
+        else if (kind === "fanfare") {
+          beep(523, 0, 0.14, "triangle", 0.16);
+          beep(659, 0.12, 0.14, "triangle", 0.16);
+          beep(784, 0.24, 0.16, "triangle", 0.18);
+          beep(1046, 0.38, 0.45, "triangle", 0.2);
+        }
+      } catch (_) {}
+    }
+
+    let confettiAnimId = null;
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.classList.remove("hidden");
+      const ctx = canvas.getContext("2d");
+      const colors = ["#ffffff", "#f3d98b", "#d4af37", "#fef3c7", "#93c5fd"];
+      const pieces = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.4,
+        w: 6 + Math.random() * 7,
+        h: 10 + Math.random() * 8,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2.5 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function draw() {
+        frames++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (frames < 210) {
+          confettiAnimId = requestAnimationFrame(draw);
+        } else {
+          stopConfetti();
+        }
+      }
+      cancelAnimationFrame(confettiAnimId);
+      draw();
+    }
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiAnimId);
+      const canvas = document.getElementById("confettiCanvas");
+      if (canvas) canvas.classList.add("hidden");
+    }
+  </script>
+</body>
+</html>
