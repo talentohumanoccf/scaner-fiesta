@@ -294,11 +294,11 @@
         <!-- =============================================================== -->
         <section id="view-landing" class="fade-in space-y-5">
           <div class="text-center">
-            <span class="inline-block text-[11px] font-bold tracking-[0.18em] uppercase text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
-              ✨ ¡Incondicionales con Risaralda! ✨
+            <span class="inline-block text-[11px] font-bold tracking-wide text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+              ✨ #Risaralda nos une, lo incondicional nos define.
             </span>
             <p class="text-sm text-slate-600 mt-3 leading-relaxed">
-              Celebremos juntos un año de unión, logros y alegría en nuestra gran noche de <strong>Fiesta Blanca</strong>.
+              Celebremos la magia de estar unidos en nuestra gran noche de <strong>Fiesta Blanca</strong>. ¡Vístete de blanco y prepárate para brillar!
             </p>
           </div>
 
@@ -358,10 +358,10 @@
               <div class="text-lg">🎶</div>
               <div class="text-[11px] font-semibold text-slate-700 leading-tight mt-0.5">Agenda Noche</div>
             </button>
-            <button onclick="openInfoModal('transporte')"
+            <button onclick="openInfoModal('ubicacion')"
               class="py-2.5 px-2 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-center transition">
-              <div class="text-lg">🚌</div>
-              <div class="text-[11px] font-semibold text-slate-700 leading-tight mt-0.5">Buses y Mapa</div>
+              <div class="text-lg">📍</div>
+              <div class="text-[11px] font-semibold text-slate-700 leading-tight mt-0.5">Ubicación Mapa</div>
             </button>
           </div>
         </section>
@@ -433,47 +433,13 @@
               <p class="text-[11px] text-slate-400 mt-1">Los últimos 4 dígitos protegerán el acceso a tu Pase VIP.</p>
             </div>
 
-            <!-- Transporte -->
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">¿Requiere transporte institucional?</label>
-              <div class="grid grid-cols-2 gap-2.5">
-                <label class="cursor-pointer">
-                  <input type="radio" name="reqTransporte" value="NO" checked onchange="toggleRutasUI()" class="peer hidden">
-                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-[#0a182e] peer-checked:bg-slate-50 text-center transition">
-                    <div class="text-lg">🚗</div>
-                    <div class="text-xs font-bold text-slate-800 mt-0.5">No requiero</div>
-                    <div class="text-[10px] text-slate-500">Vehículo particular</div>
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="reqTransporte" value="SI" onchange="toggleRutasUI()" class="peer hidden">
-                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-[#d4af37] peer-checked:bg-amber-50/70 text-center transition">
-                    <div class="text-lg">🚌</div>
-                    <div class="text-xs font-bold text-slate-800 mt-0.5">Sí, necesito bus</div>
-                    <div class="text-[10px] text-slate-500">Ida y retorno sede</div>
-                  </div>
-                </label>
-              </div>
-            </div>
-
-            <!-- Selección de sede -->
-            <div id="container-rutas" class="hidden fade-in">
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Selecciona tu sede de salida y retorno</label>
-              <select id="reg-ruta" class="input-gala font-medium text-sm">
-                <option value="" disabled selected>-- Elige tu sede --</option>
-              </select>
-              <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-1.5">
-                ℹ️ Buses con salida hacia Expofuturo y retorno a la misma sede al finalizar el evento.
-              </p>
-            </div>
-
             <!-- Autorización Habeas Data (Obligatorio) -->
             <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
               <label class="flex items-start gap-2.5 cursor-pointer">
                 <input type="checkbox" id="reg-habeas" required
                   class="mt-0.5 w-4 h-4 rounded accent-[#0a182e] cursor-pointer shrink-0">
                 <span class="text-xs text-slate-700 leading-relaxed">
-                  <strong>Autorizo el tratamiento de mis datos personales (Habeas Data – Ley 1581 de 2012)</strong> por parte de <strong>Comfamiliar Risaralda</strong> para la gestión logística, asignación de transporte, control de ingreso y participación en los sorteos de Fiesta Blanca 2026.
+                  <strong>Autorizo el tratamiento de mis datos personales (Habeas Data – Ley 1581 de 2012)</strong> por parte de <strong>Comfamiliar Risaralda</strong> para la gestión logística, control de ingreso y participación en los sorteos de Fiesta Blanca 2026.
                 </span>
               </label>
               <button type="button" onclick="openHabeasModal()"
@@ -546,27 +512,17 @@
                 <div id="pass-qr-container" class="flex items-center justify-center"></div>
               </div>
               <p id="pass-token-code" class="text-[10px] font-mono text-slate-400 mt-2 tracking-widest"></p>
-              <p id="pass-ruta" class="inline-block text-xs font-semibold text-[#0a182e] bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mt-2"></p>
+              <p class="inline-block text-xs font-semibold text-[#0a182e] bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mt-2">📍 Expofuturo – Pabellón · 18 Dic · 5:00 p. m.</p>
             </div>
 
             <!-- Divisor troquelado -->
             <div class="ticket-divider mx-4"></div>
 
-            <!-- Estado de Estaciones + Rifas -->
+            <!-- Estado de Ingreso + Rifas -->
             <div class="p-4 space-y-3 bg-white">
-              <div class="grid grid-cols-3 gap-2 text-center">
-                <div class="rounded-xl p-2 bg-slate-50 border border-slate-200">
-                  <p class="text-[10px] font-bold uppercase text-slate-500">Ingreso</p>
-                  <span id="badge-ingreso" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600">Pendiente</span>
-                </div>
-                <div class="rounded-xl p-2 bg-slate-50 border border-slate-200">
-                  <p class="text-[10px] font-bold uppercase text-slate-500">Bus Ida</p>
-                  <span id="badge-ida" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600">Pendiente</span>
-                </div>
-                <div class="rounded-xl p-2 bg-slate-50 border border-slate-200">
-                  <p class="text-[10px] font-bold uppercase text-slate-500">Bus Regreso</p>
-                  <span id="badge-regreso" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600">Pendiente</span>
-                </div>
+              <div class="rounded-xl p-3 bg-slate-50 border border-slate-200 flex items-center justify-between">
+                <p class="text-xs font-bold uppercase text-slate-600">Estado de Ingreso al Evento</p>
+                <span id="badge-ingreso" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600">Pendiente</span>
               </div>
 
               <!-- Banner Rifas -->
@@ -632,10 +588,6 @@
           class="bg-slate-900/90 border border-amber-300/35 text-white text-xs rounded-xl px-3 py-2 focus:outline-none">
           <option value="TODOS">Todas las Áreas</option>
         </select>
-        <select id="statsFilterRuta" onchange="updateDashboard()"
-          class="bg-slate-900/90 border border-amber-300/35 text-white text-xs rounded-xl px-3 py-2 focus:outline-none">
-          <option value="TODOS">Todas las Rutas</option>
-        </select>
         <button onclick="loadStats()" class="px-3 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-200 text-xs font-bold">
           🔄 Refrescar
         </button>
@@ -652,7 +604,7 @@
     </div>
 
     <!-- KPIs -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 my-5">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 my-5">
       <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 text-center">
         <p class="text-[10px] uppercase tracking-wider text-blue-200/70">Inscritos</p>
         <p id="kpi-total" class="text-2xl font-extrabold text-white mt-0.5">0</p>
@@ -668,16 +620,6 @@
         <p id="kpi-percent" class="text-2xl font-extrabold text-amber-300 mt-0.5">0%</p>
         <p class="text-[10px] text-amber-200/70 mt-0.5">Check-in / Inscritos</p>
       </div>
-      <div class="bg-sky-500/10 border border-sky-400/30 rounded-2xl p-3.5 text-center">
-        <p class="text-[10px] uppercase tracking-wider text-sky-200">Bus Ida</p>
-        <p id="kpi-ida" class="text-2xl font-extrabold text-sky-300 mt-0.5">0</p>
-        <p id="kpi-soltrans" class="text-[10px] text-sky-200/70 mt-0.5">de 0 solicitados</p>
-      </div>
-      <div class="bg-indigo-500/10 border border-indigo-400/30 rounded-2xl p-3.5 text-center">
-        <p class="text-[10px] uppercase tracking-wider text-indigo-200">Bus Regreso</p>
-        <p id="kpi-regreso" class="text-2xl font-extrabold text-indigo-300 mt-0.5">0</p>
-        <p class="text-[10px] text-indigo-200/70 mt-0.5">Retorno seguro</p>
-      </div>
       <div class="bg-purple-500/10 border border-purple-400/30 rounded-2xl p-3.5 text-center">
         <p class="text-[10px] uppercase tracking-wider text-purple-200">Ganadores Rifa</p>
         <p id="kpi-rifas" class="text-2xl font-extrabold text-purple-300 mt-0.5">0</p>
@@ -692,8 +634,8 @@
         <div id="chart-area-compare"></div>
       </div>
       <div class="bg-slate-950/50 rounded-2xl p-4 border border-white/10">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">🚌 Logística de Buses por Sede (Demanda vs. Abordaje)</h3>
-        <div id="chart-rutas"></div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">🏢 Top Procesos con Mayor Asistencia</h3>
+        <div id="chart-proceso"></div>
       </div>
     </div>
 
@@ -707,11 +649,6 @@
         <h3 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">🤝 Distribución por Vinculación</h3>
         <div id="chart-vinculacion"></div>
       </div>
-    </div>
-
-    <div class="mt-5 bg-slate-950/50 rounded-2xl p-4 border border-white/10">
-      <h3 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">🏢 Top Procesos con Mayor Asistencia</h3>
-      <div id="chart-proceso"></div>
     </div>
   </section>
 
@@ -744,17 +681,18 @@
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-5">
       <div>
         <label class="block text-[11px] uppercase tracking-wider text-amber-200/80 font-semibold mb-1">Ronda / Momento</label>
-        <input type="text" id="raffle-round" value="Ronda 6:45 PM"
+        <input type="text" id="raffle-round" value="Ronda 7:45 PM (1ra Tanda)"
           class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-amber-300/35 text-white text-sm font-semibold focus:outline-none">
       </div>
       <div>
         <label class="block text-[11px] uppercase tracking-wider text-amber-200/80 font-semibold mb-1">Cantidad de Ganadores</label>
         <select id="raffle-qty" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-amber-300/35 text-white text-sm font-semibold focus:outline-none">
           <option value="1">1 Ganador (Modo Suspenso)</option>
-          <option value="3">3 Ganadores en bloque</option>
           <option value="5">5 Ganadores en bloque</option>
-          <option value="6">6 Ganadores en bloque</option>
-          <option value="12">12 Ganadores (Tanda 8:15 PM)</option>
+          <option value="10">10 Ganadores en bloque</option>
+          <option value="20">20 Ganadores en bloque</option>
+          <option value="66">66 Ganadores (Ronda 10:15 PM)</option>
+          <option value="67">67 Ganadores (Rondas 7:45 PM / 12:00 AM)</option>
         </select>
       </div>
       <div class="flex items-end">
@@ -777,12 +715,12 @@
           Listo para sortear
         </div>
         <p id="raffle-display-sub" class="text-sm sm:text-lg text-amber-200 mt-2 font-medium">
-          Solo participan colaboradores inscritos que registraron ingreso en Expofuturo
+          Colaboradores activos con contratación directa que registraron ingreso en Expofuturo
         </p>
       </div>
 
-      <!-- Resultado múltiple (ej. 12 ganadores) -->
-      <div id="raffle-multi-box" class="hidden w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-left mt-2"></div>
+      <!-- Resultado múltiple -->
+      <div id="raffle-multi-box" class="hidden w-full max-h-72 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-left mt-2 pr-1"></div>
 
       <!-- Botones de Confirmación / Re-sorteo -->
       <div id="raffle-actions" class="hidden flex flex-wrap items-center justify-center gap-3 mt-6 pt-5 border-t border-white/15 w-full">
@@ -865,19 +803,8 @@
 
         <!-- TAB 1: ESCÁNER QR -->
         <div id="staff-tab-scan" class="space-y-3">
-          <div class="grid grid-cols-3 gap-2">
-            <button onclick="setScanMode('INGRESO')" id="mode-INGRESO"
-              class="py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-emerald-600 border-emerald-300 text-white">
-              🎟️ INGRESO
-            </button>
-            <button onclick="setScanMode('TRANSPORTE_IDA')" id="mode-TRANSPORTE_IDA"
-              class="py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-slate-800 border-slate-700 text-slate-300">
-              🚌 BUS IDA
-            </button>
-            <button onclick="setScanMode('TRANSPORTE_REGRESO')" id="mode-TRANSPORTE_REGRESO"
-              class="py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition bg-slate-800 border-slate-700 text-slate-300">
-              🌙 REGRESO
-            </button>
+          <div class="rounded-xl py-2 px-3 bg-emerald-600/20 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold text-center tracking-wide">
+            🎟️ ESTACIÓN ACTIVA: INGRESO EXPOFUTURO
           </div>
 
           <!-- Controles de Cámara (Gesto directo + Respaldo Cámara Nativa) -->
@@ -962,13 +889,6 @@
                 class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/20 text-white text-sm">
               <input type="email" id="cont-email" placeholder="Correo (opcional)"
                 class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/20 text-white text-sm">
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <select id="cont-req-trans" onchange="toggleContRuta()" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/20 text-white text-xs">
-                <option value="NO">Sin bus institucional</option>
-                <option value="SI">Usará bus de regreso</option>
-              </select>
-              <select id="cont-ruta" class="hidden w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/20 text-white text-xs"></select>
             </div>
             <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm">
               ✅ Validar en Base y Autorizar Ingreso
@@ -1099,7 +1019,6 @@
     // INICIALIZACIÓN & CUENTA REGRESIVA
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
-      populateRutasSelects();
       startCountdown();
       initAppFromServer();
 
@@ -1117,7 +1036,6 @@
         .withSuccessHandler((cfg) => {
           if (!cfg) return;
           APP.config = Object.assign(APP.config, cfg);
-          populateRutasSelects();
 
           const mapsEl = document.getElementById("link-maps-pass");
           if (mapsEl && cfg.lugarMapsUrl) mapsEl.href = cfg.lugarMapsUrl;
@@ -1135,30 +1053,6 @@
           }
         })
         .getAppConfig();
-    }
-
-    function populateRutasSelects() {
-      const rutas = APP.config.rutas || [];
-      const regSel = document.getElementById("reg-ruta");
-      const contSel = document.getElementById("cont-ruta");
-      if (regSel) {
-        regSel.innerHTML = '<option value="" disabled selected>-- Elige tu sede --</option>';
-        rutas.forEach(r => {
-          const opt = document.createElement("option");
-          opt.value = r.label;
-          opt.textContent = r.label;
-          regSel.appendChild(opt);
-        });
-      }
-      if (contSel) {
-        contSel.innerHTML = "";
-        rutas.forEach(r => {
-          const opt = document.createElement("option");
-          opt.value = r.label;
-          opt.textContent = r.sede || r.label;
-          contSel.appendChild(opt);
-        });
-      }
     }
 
     function startCountdown() {
@@ -1250,39 +1144,43 @@
       const body = document.getElementById("infoModalBody");
 
       if (topic === "vestuario") {
-        title.textContent = "🤍 Código de Vestuario · Fiesta Blanca";
+        title.textContent = "🤍 Código de Vestuario · Casual";
         body.innerHTML = `
-          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-center">
-            <p class="font-bold text-[#0a182e]">Temática oficial: FIESTA BLANCA</p>
-            <p class="text-xs text-slate-600 mt-1">Una noche cálida, luminosa y elegante bajo guirnaldas de luz.</p>
+          <div class="rounded-2xl overflow-hidden border border-amber-200 shadow-sm">
+            <img src="https://i.imgur.com/jZl1GC4.png" alt="Referencia Código de Vestuario Fiesta Blanca" class="w-full h-44 object-cover object-top">
           </div>
-          <ul class="space-y-2 text-xs leading-relaxed">
-            <li>✨ <strong>Recomendado:</strong> Vestido blanco, camisa o blusa blanca combinada con pantalón blanco, beige claro o jean elegante.</li>
-            <li>👟 <strong>Comodidad:</strong> Usa calzado cómodo para disfrutar la pista de baile, las orquestas y la Hora Loca hasta las 2:00 a. m.</li>
-            <li>📸 <strong>Tip:</strong> Los tonos blancos y neutros resaltarán increíble en las fotografías de nuestra gran celebración.</li>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-center">
+            <p class="font-bold text-[#0a182e]">Temática: FIESTA BLANCA · Código Casual</p>
+            <p class="text-xs text-slate-600 mt-0.5">¡Vístete de blanco y prepárate para brillar!</p>
+          </div>
+          <ul class="space-y-1.5 text-xs leading-relaxed">
+            <li>✨ <strong>Recomendado:</strong> Vestido blanco, camisa o camiseta blanca combinada con pantalón blanco o jean elegante.</li>
+            <li>👟 <strong>Comodidad:</strong> Usa calzado cómodo para bailar con DJ Wilson Arenas, El Toke, Estación 80's y la Hora Loca.</li>
           </ul>`;
       } else if (topic === "agenda") {
         title.textContent = "🎶 Agenda · 18 de Diciembre 2026";
         body.innerHTML = `
           <div class="space-y-2 text-xs">
-            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">5:00 PM</strong><span>Ingreso Expofuturo Pabellón con validación de QR y bienvenida.</span></div>
-            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">5:30 PM</strong><span>DJ Ambientación y saludo del animador (5:40 PM).</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">5:00 PM</strong><span>Ingreso Expofuturo con QR, 4 personajes de Cultura y música decembrina.</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">5:30 PM</strong><span>Cóctel de bienvenida (4 estaciones) y ubicación en mesas · <strong>5:40 PM</strong> Saludo Animador.</span></div>
             <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">6:00 PM</strong><span>Saludo Institucional: Dirección Administrativa y Desarrollo Humano.</span></div>
-            <div class="flex gap-3 p-2 rounded-xl bg-amber-50 border border-amber-200"><strong class="text-amber-900 w-16 shrink-0">6:15 PM</strong><span><strong>Reconocimientos Institucionales</strong> (8 categorías de valores Comfamiliar).</span></div>
-            <div class="flex gap-3 p-2 rounded-xl bg-amber-50 border border-amber-200"><strong class="text-amber-900 w-16 shrink-0">6:45 PM</strong><span><strong>Primera Ronda de Sorteos y Rifas</strong> (entre asistentes con QR validado).</span></div>
-            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">7:15 PM</strong><span>DJ en vivo · <strong>8:15 PM</strong> Segunda ronda de rifas (12 ganadores).</span></div>
-            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">8:30 PM</strong><span>Primera salida Orquesta · <strong>9:25 PM</strong> Hora Loca y Simulacro Fin de Año.</span></div>
-            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">10:15 PM</strong><span>Segunda salida Orquesta · <strong>11:00 PM</strong> Última ronda de rifas.</span></div>
-            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">2:00 AM</strong><span>Despedida y salida de buses de retorno a las sedes.</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-amber-50 border border-amber-200"><strong class="text-amber-900 w-16 shrink-0">6:15 PM</strong><span><strong>Reconocimientos Institucionales</strong> (8 categorías).</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">6:45 PM</strong><span><strong>Cena – Servicio de Buffet</strong> (hasta las 7:45 p. m.).</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-amber-50 border border-amber-200"><strong class="text-amber-900 w-16 shrink-0">7:45 PM</strong><span><strong>1ra Ronda de Sorteos y Rifas</strong> (entre colaboradores activos con contratación directa).</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">8:15 PM</strong><span><strong>DJ Wilson Arenas</strong> · <strong>9:15 PM</strong> Orquesta <strong>El Toke</strong>.</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-amber-50 border border-amber-200"><strong class="text-amber-900 w-16 shrink-0">10:15 PM</strong><span><strong>2da Ronda de Rifas</strong> (66 ganadores) · <strong>10:30 PM</strong> Orquesta <strong>Estación 80's</strong>.</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">11:30 PM</strong><span><strong>Hora Loca y Simulacro Fin de Año</strong> (Proceso Recreación).</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-amber-50 border border-amber-200"><strong class="text-amber-900 w-16 shrink-0">12:00 AM</strong><span><strong>3ra Ronda de Rifas</strong> (67 ganadores) · <strong>12:15 AM</strong> DJ Wilson Arenas.</span></div>
+            <div class="flex gap-3 p-2 rounded-xl bg-slate-50"><strong class="text-[#0a182e] w-16 shrink-0">1:30 AM</strong><span>Despedida y agradecimientos (cierre 2:00 a. m.).</span></div>
           </div>`;
-      } else if (topic === "transporte") {
-        title.textContent = "🚌 Transporte y Ubicación";
-        const rutasHtml = (APP.config.rutas || []).map(r =>
-          `<li class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"><strong>${escapeHtml(r.label)}</strong><div class="text-slate-500 mt-0.5">${escapeHtml(r.horario || "Ida y retorno a la misma sede")}</div></li>`
-        ).join("");
+      } else if (topic === "ubicacion") {
+        title.textContent = "📍 Ubicación · Expofuturo Pabellón";
         body.innerHTML = `
-          <p class="text-xs text-slate-600">Contaremos con buses institucionales de ida y retorno para quienes soliciten transporte al inscribirse:</p>
-          <ul class="space-y-2">${rutasHtml}</ul>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2 text-xs text-slate-700">
+            <p class="font-bold text-[#0a182e] text-sm">Expofuturo – Pabellón</p>
+            <p>Pereira, Risaralda · Viernes 18 de diciembre de 2026</p>
+            <p>Ingreso habilitado desde las <strong>5:00 p. m.</strong> presentando tu código QR personal.</p>
+          </div>
           <div class="pt-2">
             <a href="${APP.config.lugarMapsUrl}" target="_blank" rel="noopener"
               class="w-full py-2.5 px-4 rounded-xl btn-gala-outline text-xs font-bold flex items-center justify-center gap-2">
@@ -1297,12 +1195,11 @@
       document.getElementById("infoModalTitle").textContent = "🛡️ Aviso de Privacidad · Habeas Data";
       document.getElementById("infoModalBody").innerHTML = `
         <p class="text-xs leading-relaxed">
-          En cumplimiento de la <strong>Ley Estatutaria 1581 de 2012</strong>, el Decreto 1377 de 2013 y la Política de Tratamiento de Datos Personales de la <strong>Caja de Compensación Familiar de Risaralda – Comfamiliar Risaralda</strong>, al marcar la casilla de autorización usted autoriza de manera previa, expresa e informada el tratamiento de los datos suministrados (cédula, nombre, correo electrónico, número celular y selección de transporte) para las siguientes finalidades exclusivas del evento <strong>Fiesta Blanca 2026</strong>:
+          En cumplimiento de la <strong>Ley Estatutaria 1581 de 2012</strong>, el Decreto 1377 de 2013 y la Política de Tratamiento de Datos Personales de la <strong>Caja de Compensación Familiar de Risaralda – Comfamiliar Risaralda</strong>, al marcar la casilla de autorización usted autoriza de manera previa, expresa e informada el tratamiento de los datos suministrados (cédula, nombre, correo electrónico y número celular) para las siguientes finalidades exclusivas del evento <strong>Fiesta Blanca 2026</strong>:
         </p>
         <ul class="list-disc pl-5 text-xs space-y-1.5 text-slate-600">
           <li>Validar su vinculación activa como colaborador(a) de la institución.</li>
           <li>Generar y enviar su Pase Digital VIP (código QR) y comunicaciones logísticas del evento.</li>
-          <li>Planificar rutas y controlar el abordaje seguro de los buses institucionales de ida y retorno.</li>
           <li>Registrar su ingreso en Expofuturo Pabellón y habilitar su participación en los sorteos/rifas oficiales de la noche.</li>
           <li>Generar informes estadísticos internos de asistencia por área y proceso.</li>
         </ul>
@@ -1364,8 +1261,6 @@
             document.getElementById("reg-email").value = res.correoSugerido || "";
             document.getElementById("reg-celular").value = "";
             document.getElementById("reg-habeas").checked = false;
-            document.querySelector('input[name="reqTransporte"][value="NO"]').checked = true;
-            toggleRutasUI();
 
             document.getElementById("reg-step-1").classList.add("hidden");
             document.getElementById("reg-step-2").classList.remove("hidden");
@@ -1392,28 +1287,12 @@
       setTimeout(() => document.getElementById("login-ult4").focus(), 120);
     }
 
-    function toggleRutasUI() {
-      const val = document.querySelector('input[name="reqTransporte"]:checked').value;
-      const box = document.getElementById("container-rutas");
-      const sel = document.getElementById("reg-ruta");
-      if (val === "SI") {
-        box.classList.remove("hidden");
-        sel.required = true;
-      } else {
-        box.classList.add("hidden");
-        sel.required = false;
-        sel.value = "";
-      }
-    }
-
     function handleRegisterSubmit(e) {
       e.preventDefault();
       if (!APP.verifiedEmp) return volverPaso1();
 
       const email = document.getElementById("reg-email").value.trim();
       const celular = document.getElementById("reg-celular").value.replace(/\D/g, "");
-      const reqTransporte = document.querySelector('input[name="reqTransporte"]:checked').value;
-      const ruta = reqTransporte === "SI" ? document.getElementById("reg-ruta").value : "Particular / No Aplica";
       const aceptaHabeasData = document.getElementById("reg-habeas").checked;
 
       if (celular.length < 10) {
@@ -1445,8 +1324,8 @@
           cedula: APP.verifiedEmp.cedula,
           email,
           celular,
-          reqTransporte,
-          ruta,
+          reqTransporte: "NO",
+          ruta: "No Aplica",
           aceptaHabeasData
         });
     }
@@ -1492,8 +1371,6 @@
       document.getElementById("pass-nombre").textContent = reg.nombre;
       document.getElementById("pass-meta").textContent = `${reg.area || "Comfamiliar"} · C.C. ${reg.cedula}`;
       document.getElementById("pass-token-code").textContent = reg.tokenQR;
-      document.getElementById("pass-ruta").textContent =
-        reg.reqTransporte === "SI" ? ("🚌 " + reg.ruta) : "🚗 Vehículo particular";
 
       // Generar QR 100% local en navegador (sin depender de internet ni QuickChart)
       const qrBox = document.getElementById("pass-qr-container");
@@ -1507,30 +1384,19 @@
         correctLevel: QRCode.CorrectLevel.M
       });
 
-      updatePassBadges(reg.estadoIngreso, reg.estadoIda, reg.estadoRegreso, reg.reqTransporte, reg.habilitadoRifa);
+      updatePassBadges(reg.estadoIngreso, reg.habilitadoRifa);
     }
 
-    function updatePassBadges(ingreso, ida, regreso, reqTrans, habilitadoRifa) {
-      const setBadge = (id, stateStr, isNA) => {
-        const el = document.getElementById(id);
-        if (isNA) {
-          el.className = "inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-400";
-          el.textContent = "No Aplica";
-          return;
-        }
-        const ok = stateStr && (stateStr.includes("INGRESADO") || stateStr.includes("ABORDADO"));
-        if (ok) {
-          el.className = "inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300";
-          el.textContent = stateStr.includes("INGRESADO") ? "Ingresado ✓" : "Abordado ✓";
-        } else {
-          el.className = "inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200";
-          el.textContent = "Pendiente";
-        }
-      };
-
-      setBadge("badge-ingreso", ingreso, false);
-      setBadge("badge-ida", ida, reqTrans !== "SI");
-      setBadge("badge-regreso", regreso, reqTrans !== "SI");
+    function updatePassBadges(ingreso, habilitadoRifa) {
+      const el = document.getElementById("badge-ingreso");
+      const ok = ingreso && ingreso.includes("INGRESADO");
+      if (ok) {
+        el.className = "inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300";
+        el.textContent = "Ingresado ✓";
+      } else {
+        el.className = "inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200";
+        el.textContent = "Pendiente";
+      }
 
       const rifaBox = document.getElementById("badge-rifa-box");
       if (habilitadoRifa) {
@@ -1549,10 +1415,8 @@
         .withSuccessHandler((res) => {
           if (res && res.success) {
             APP.currentUser.estadoIngreso = res.estadoIngreso;
-            APP.currentUser.estadoIda = res.estadoIda;
-            APP.currentUser.estadoRegreso = res.estadoRegreso;
             APP.currentUser.habilitadoRifa = res.habilitadoRifa;
-            updatePassBadges(res.estadoIngreso, res.estadoIda, res.estadoRegreso, res.reqTransporte, res.habilitadoRifa);
+            updatePassBadges(res.estadoIngreso, res.habilitadoRifa);
             if (showFeedback) showToast("Estado de tu Pase VIP actualizado.", "info");
           }
         })
@@ -1637,8 +1501,8 @@
       ctx.fillText("Fiesta Blanca 2026", W / 2, 206);
 
       ctx.fillStyle = "#dbeafe";
-      ctx.font = "600 24px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("¡Incondicionales con Risaralda!", W / 2, 250);
+      ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("#Risaralda nos une, lo incondicional nos define.", W / 2, 250);
 
       // Tarjeta perla central
       ctx.fillStyle = "#fdfbf7";
@@ -1677,14 +1541,13 @@
       ctx.font = "600 24px 'Plus Jakarta Sans', sans-serif";
       ctx.fillText(`C.C. ${reg.cedula}  ·  ${reg.area || "Colaborador"}`, W / 2, 1005);
 
-      // Pill de ruta
-      const rutaLabel = reg.reqTransporte === "SI" ? `🚌 ${reg.ruta}` : "🚗 Ingreso en vehículo particular";
+      // Pill de evento / vestuario
       ctx.fillStyle = "#eef4fb";
       roundRect(ctx, 130, 1035, W - 260, 56, 28);
       ctx.fill();
       ctx.fillStyle = "#0f3a6d";
       ctx.font = "700 21px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText(rutaLabel.slice(0, 48), W / 2, 1071);
+      ctx.fillText("🤍 Temática: Fiesta Blanca · Código Casual", W / 2, 1071);
 
       // Detalles fecha / lugar
       ctx.fillStyle = "#334155";
@@ -1738,7 +1601,6 @@
      */
     function downloadCalendarICS() {
       const reg = APP.currentUser;
-      const rutaNote = reg && reg.reqTransporte === "SI" ? `Ruta asignada: ${reg.ruta}` : "Ingreso en vehículo particular";
       const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -1750,7 +1612,7 @@
         "DTEND:20261219T070000Z",
         "SUMMARY:🤍 Fiesta Blanca 2026 - Comfamiliar Risaralda",
         "LOCATION:Expofuturo Pabellón, Pereira, Risaralda",
-        `DESCRIPTION:Fiesta de Fin de Año Colaboradores Comfamiliar Risaralda (¡Incondicionales con Risaralda!).\\nCódigo de vestuario: Fiesta Blanca.\\n${rutaNote}\\nRecuerda llevar tu Pase VIP QR para ingresar y participar en las rifas.`,
+        "DESCRIPTION:Fiesta de Fin de Año Colaboradores Comfamiliar Risaralda (#Risaralda nos une, lo incondicional nos define).\\nCódigo de vestuario: Fiesta Blanca (Casual).\\nRecuerda llevar tu Pase VIP QR para ingresar y participar en las rifas.",
         "BEGIN:VALARM",
         "TRIGGER:-PT2H",
         "ACTION:DISPLAY",
@@ -1853,19 +1715,8 @@
     }
 
     function setScanMode(mode) {
-      APP.scanMode = mode;
-      const styles = {
-        INGRESO: "bg-emerald-600 border-emerald-300 text-white",
-        TRANSPORTE_IDA: "bg-sky-600 border-sky-300 text-white",
-        TRANSPORTE_REGRESO: "bg-indigo-600 border-indigo-300 text-white"
-      };
-      ["INGRESO", "TRANSPORTE_IDA", "TRANSPORTE_REGRESO"].forEach(m => {
-        const el = document.getElementById("mode-" + m);
-        el.className = "py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition " +
-          (m === mode ? styles[m] : "bg-slate-800 border-slate-700 text-slate-300");
-      });
-      const labelMap = { INGRESO: "INGRESO EXPOFUTURO", TRANSPORTE_IDA: "BUS IDA", TRANSPORTE_REGRESO: "BUS REGRESO" };
-      document.getElementById("scan-status-bar").innerHTML = `Modo <strong>${labelMap[mode]}</strong> activo. Listo para escanear.`;
+      APP.scanMode = "INGRESO";
+      document.getElementById("scan-status-bar").innerHTML = "Modo <strong>INGRESO EXPOFUTURO</strong> activo. Listo para escanear.";
     }
 
     function toggleLiveCamera() {
@@ -2128,31 +1979,16 @@
           }
           box.innerHTML = res.results.map(r => {
             const inOk = r.estadoIngreso.includes("INGRESADO");
-            const idaOk = r.estadoIda.includes("ABORDADO");
-            const regOk = r.estadoRegreso.includes("ABORDADO");
             return `
-              <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-2">
-                <div class="flex justify-between items-start gap-2">
-                  <div>
-                    <p class="text-sm font-bold text-white leading-tight">${escapeHtml(r.nombre)}</p>
-                    <p class="text-[11px] text-slate-300">C.C. ${escapeHtml(r.cedula)} · ${escapeHtml(r.area)}</p>
-                    <p class="text-[11px] text-amber-200/80">${r.reqTransporte === "SI" ? ("🚌 " + escapeHtml(r.ruta)) : "🚗 Particular"}</p>
-                  </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-3 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-sm font-bold text-white leading-tight">${escapeHtml(r.nombre)}</p>
+                  <p class="text-[11px] text-slate-300">C.C. ${escapeHtml(r.cedula)} · ${escapeHtml(r.area)}</p>
                 </div>
-                <div class="grid grid-cols-3 gap-1.5">
-                  <button onclick="manualAction('${r.cedula}','INGRESO')" ${inOk ? "disabled" : ""}
-                    class="py-1.5 px-2 rounded-lg text-[11px] font-bold ${inOk ? "bg-emerald-900/50 text-emerald-300 border border-emerald-500/40" : "bg-emerald-600 hover:bg-emerald-500 text-white"}">
-                    ${inOk ? "Ingresó ✓" : "Marcar Ingreso"}
-                  </button>
-                  <button onclick="manualAction('${r.cedula}','TRANSPORTE_IDA')" ${(r.reqTransporte !== "SI" || idaOk) ? "disabled" : ""}
-                    class="py-1.5 px-2 rounded-lg text-[11px] font-bold ${r.reqTransporte !== "SI" ? "bg-slate-800 text-slate-500" : (idaOk ? "bg-sky-900/50 text-sky-300 border border-sky-500/40" : "bg-sky-600 hover:bg-sky-500 text-white")}">
-                    ${r.reqTransporte !== "SI" ? "Sin Bus" : (idaOk ? "Ida ✓" : "Bus Ida")}
-                  </button>
-                  <button onclick="manualAction('${r.cedula}','TRANSPORTE_REGRESO')" ${(r.reqTransporte !== "SI" || regOk) ? "disabled" : ""}
-                    class="py-1.5 px-2 rounded-lg text-[11px] font-bold ${r.reqTransporte !== "SI" ? "bg-slate-800 text-slate-500" : (regOk ? "bg-indigo-900/50 text-indigo-300 border border-indigo-500/40" : "bg-indigo-600 hover:bg-indigo-500 text-white")}">
-                    ${r.reqTransporte !== "SI" ? "Sin Bus" : (regOk ? "Regreso ✓" : "Regreso")}
-                  </button>
-                </div>
+                <button onclick="manualAction('${r.cedula}','INGRESO')" ${inOk ? "disabled" : ""}
+                  class="py-2 px-3.5 rounded-xl text-xs font-bold shrink-0 ${inOk ? "bg-emerald-900/50 text-emerald-300 border border-emerald-500/40" : "bg-emerald-600 hover:bg-emerald-500 text-white"}">
+                  ${inOk ? "Ingresó ✓" : "✅ Marcar Ingreso"}
+                </button>
               </div>`;
           }).join("");
         })
@@ -2177,19 +2013,14 @@
     }
 
     // Contingencia en Puerta (Supervisor)
-    function toggleContRuta() {
-      const v = document.getElementById("cont-req-trans").value;
-      document.getElementById("cont-ruta").classList.toggle("hidden", v !== "SI");
-    }
-
     function handleContingenciaSubmit(e) {
       e.preventDefault();
       const payload = {
         cedula: document.getElementById("cont-cedula").value.replace(/\D/g, ""),
         celular: document.getElementById("cont-celular").value.replace(/\D/g, ""),
         email: document.getElementById("cont-email").value.trim(),
-        reqTransporte: document.getElementById("cont-req-trans").value,
-        ruta: document.getElementById("cont-ruta").value
+        reqTransporte: "NO",
+        ruta: "No Aplica"
       };
       setLoading(true, "Validando en Empleados y registrando ingreso...");
       google.script.run
@@ -2247,7 +2078,6 @@
 
     function initStatsFilters() {
       const areas = [...new Set(APP.statsData.map(d => d.a))].sort();
-      const rutas = [...new Set(APP.statsData.map(d => d.r))].sort();
 
       const selArea = document.getElementById("statsFilterArea");
       const prevA = selArea.value;
@@ -2258,32 +2088,15 @@
         selArea.appendChild(o);
       });
       if (areas.includes(prevA)) selArea.value = prevA;
-
-      const selRuta = document.getElementById("statsFilterRuta");
-      const prevR = selRuta.value;
-      selRuta.innerHTML = '<option value="TODOS">Todas las Rutas</option>';
-      rutas.forEach(r => {
-        const o = document.createElement("option");
-        o.value = r; o.textContent = r;
-        selRuta.appendChild(o);
-      });
-      if (rutas.includes(prevR)) selRuta.value = prevR;
     }
 
     function updateDashboard() {
       const fArea = document.getElementById("statsFilterArea").value;
-      const fRuta = document.getElementById("statsFilterRuta").value;
 
-      const rows = APP.statsData.filter(d =>
-        (fArea === "TODOS" || d.a === fArea) &&
-        (fRuta === "TODOS" || d.r === fRuta)
-      );
+      const rows = APP.statsData.filter(d => fArea === "TODOS" || d.a === fArea);
 
       const total = rows.length;
       const ingresos = rows.filter(d => d.i === 1).length;
-      const solTrans = rows.filter(d => d.rt === 1).length;
-      const ida = rows.filter(d => d.ti === 1).length;
-      const regreso = rows.filter(d => d.tr === 1).length;
       const pct = total > 0 ? Math.round((ingresos / total) * 100) : 0;
 
       document.getElementById("kpi-total").textContent = total;
@@ -2291,13 +2104,9 @@
       document.getElementById("kpi-cobertura").textContent = base > 0 ? `${Math.round((APP.statsData.length / base) * 100)}% de planta (${base})` : "Base activa";
       document.getElementById("kpi-ingreso").textContent = ingresos;
       document.getElementById("kpi-percent").textContent = pct + "%";
-      document.getElementById("kpi-ida").textContent = ida;
-      document.getElementById("kpi-soltrans").textContent = `de ${solTrans} solicitados`;
-      document.getElementById("kpi-regreso").textContent = regreso;
       document.getElementById("kpi-rifas").textContent = APP.statsMeta.ganadoresConfirmados || 0;
 
       renderChartAreaCompare(rows);
-      renderChartRutas(rows);
       renderChartLlegadas(rows);
       renderChartVinculacion(rows);
       renderChartProcesos(rows);
