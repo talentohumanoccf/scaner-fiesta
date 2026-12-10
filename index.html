@@ -537,9 +537,13 @@
             <button onclick="downloadPassPNG()" class="col-span-2 py-3 px-4 rounded-xl btn-gala-gold text-sm flex items-center justify-center gap-2">
               <span>📥 Descargar Pase VIP en Imagen (PNG)</span>
             </button>
-            <button onclick="downloadCalendarICS()" class="py-2.5 px-3 rounded-xl btn-gala-outline text-xs font-bold flex items-center justify-center gap-1.5">
-              <span>📅 Calendario</span>
-            </button>
+            <a id="link-calendar-pass"
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Fiesta+Blanca+2026+-+Comfamiliar+Risaralda&dates=20261218T220000Z/20261219T070000Z&ctz=America/Bogota&location=Expofuturo+Pabell%C3%B3n%2C+Pereira%2C+Risaralda&details=Fiesta+de+Fin+de+A%C3%B1o+Colaboradores+Comfamiliar+Risaralda+(%23Risaralda+nos+une%2C+lo+incondicional+nos+define).%0A%0AC%C3%B3digo+de+vestuario%3A+Fiesta+Blanca+(Casual).%0ARecuerda+llevar+tu+Pase+VIP+QR+para+ingresar+y+participar+en+las+rifas.%0A%0AConsulta+tu+pase+en%3A+https%3A%2F%2Ftalentohumanoccf.github.io%2Fscaner-fiesta%2F"
+              target="_blank" rel="noopener noreferrer"
+              onclick="showToast('Abriendo Google Calendar: toca Guardar para agendar tu fiesta.', 'success')"
+              class="py-2.5 px-3 rounded-xl btn-gala-outline text-xs font-bold flex items-center justify-center gap-1.5">
+              <span>📅 Agendar</span>
+            </a>
             <a id="link-maps-pass" href="https://www.google.com/maps/search/?api=1&query=Expofuturo+Pereira+Risaralda" target="_blank" rel="noopener"
               class="py-2.5 px-3 rounded-xl btn-gala-outline text-xs font-bold flex items-center justify-center gap-1.5">
               <span>📍 Cómo llegar</span>
