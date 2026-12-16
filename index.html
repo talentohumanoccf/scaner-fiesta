@@ -329,15 +329,15 @@
 
           <!-- Alerta de plazo -->
           <div id="deadline-banner" class="flex items-center justify-center gap-2 text-xs text-slate-600 bg-amber-50/70 border border-amber-200/70 rounded-xl py-2 px-3">
-            <span>🗓️</span>
-            <span>Inscripciones abiertas hasta el <strong>14 de diciembre de 2026</strong></span>
+            <span>✨</span>
+            <span>Apertura exclusiva <strong>Prestadores de Servicios</strong> · <strong>120 cupos</strong> (hasta el 17 de diciembre de 2026)</span>
           </div>
 
           <!-- Botones principales -->
           <div class="space-y-3 pt-1">
             <button id="btn-register-landing" onclick="startRegistrationFlow()"
               class="w-full py-3.5 px-5 rounded-xl btn-gala-primary font-bold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2">
-              <span>✨ Inscribirme a Fiesta Blanca 2026</span>
+              <span>✨ Inscripción Prestadores de Servicios</span>
             </button>
 
             <button onclick="showView('view-login')"
@@ -383,7 +383,7 @@
           <div id="reg-step-1" class="space-y-4">
             <div>
               <h2 class="font-gala text-2xl font-bold text-[#0a182e]">Valida tu identidad</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Ingresa tu número de cédula (sin puntos ni espacios) para confirmar que haces parte de la familia Comfamiliar.</p>
+              <p id="reg-step1-subtitle" class="text-xs text-slate-500 mt-0.5">Apertura exclusiva de 120 cupos para Prestadores de Servicios. Ingresa tu número de cédula (sin puntos ni espacios) para validar tu acceso.</p>
             </div>
 
             <div>
@@ -631,6 +631,24 @@
       </div>
     </div>
 
+    <!-- Confirmación desde Correo & Control de Cupos Liberados -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+      <div class="bg-emerald-500/10 border border-emerald-400/30 rounded-2xl px-4 py-3 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-emerald-200 font-bold">✅ Confirman Asistencia (Correo)</p>
+          <p id="kpi-conf-si-pct" class="text-[11px] text-emerald-100/75 mt-0.5">0% de inscritos confirmaron</p>
+        </div>
+        <p id="kpi-conf-si" class="text-2xl font-extrabold text-emerald-300">0</p>
+      </div>
+      <div class="bg-rose-500/10 border border-rose-400/35 rounded-2xl px-4 py-3 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-rose-200 font-bold">🔓 Cupos Liberados (No asisten · QR bloqueado)</p>
+          <p class="text-[11px] text-rose-100/75 mt-0.5">Control exclusivo administrador · no reabre automático</p>
+        </div>
+        <p id="kpi-liberados" class="text-2xl font-extrabold text-rose-300">0</p>
+      </div>
+    </div>
+
     <!-- Gráficos Fila 1 -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
       <div class="bg-slate-950/50 rounded-2xl p-4 border border-white/10">
@@ -796,13 +814,15 @@
         </div>
 
         <!-- Tabs internos Staff -->
-        <div class="grid grid-cols-3 gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-white/10">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-white/10">
           <button onclick="switchStaffTab('scan')" id="tab-btn-scan"
             class="py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition">📷 Escáner QR</button>
           <button onclick="switchStaffTab('manual')" id="tab-btn-manual"
             class="py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">🔎 Manual</button>
           <button onclick="switchStaffTab('contingencia')" id="tab-btn-contingencia"
             class="hidden py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">🆘 Contingencia</button>
+          <button onclick="switchStaffTab('correos')" id="tab-btn-correos"
+            class="hidden py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">📧 Correos</button>
         </div>
 
         <!-- TAB 1: ESCÁNER QR -->
@@ -900,6 +920,79 @@
           </form>
         </div>
 
+        <!-- TAB 4: ENVÍO DE CORREOS RECORDATORIO Y RECOMENDACIONES (SOLO SUPERVISOR) -->
+        <div id="staff-tab-correos" class="hidden space-y-3">
+          <div class="rounded-xl bg-sky-500/15 border border-sky-400/40 p-3 text-xs text-sky-100 space-y-1">
+            <p class="font-bold text-sky-200">📧 Recordatorio Oficial + Enlace Ticket QR + Recomendaciones</p>
+            <p class="text-[11px] text-sky-100/85">Envía a los inscritos confirmados el recordatorio del evento (viernes 18 dic · 5:00 p. m. Expofuturo), el enlace de descarga del ticket y las 7 instrucciones oficiales. Registra cada envío en la columna R para nunca duplicar.</p>
+          </div>
+
+          <!-- KPIs de envío -->
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="rounded-xl bg-white/5 border border-white/10 p-2">
+              <p class="text-[9px] uppercase text-slate-300">Inscritos</p>
+              <p id="mail-kpi-total" class="text-base font-extrabold text-white">—</p>
+            </div>
+            <div class="rounded-xl bg-emerald-500/15 border border-emerald-400/30 p-2">
+              <p class="text-[9px] uppercase text-emerald-200">Enviados</p>
+              <p id="mail-kpi-sent" class="text-base font-extrabold text-emerald-300">—</p>
+            </div>
+            <div class="rounded-xl bg-amber-500/15 border border-amber-400/30 p-2">
+              <p class="text-[9px] uppercase text-amber-200">Pendientes</p>
+              <p id="mail-kpi-pending" class="text-base font-extrabold text-amber-300">—</p>
+            </div>
+            <div class="rounded-xl bg-sky-500/15 border border-sky-400/30 p-2">
+              <p class="text-[9px] uppercase text-sky-200">Cupo Hoy</p>
+              <p id="mail-kpi-quota" class="text-base font-extrabold text-sky-300">—</p>
+            </div>
+          </div>
+
+          <!-- KPIs de confirmación desde correo (Columna S) -->
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <div class="rounded-xl bg-emerald-500/10 border border-emerald-400/25 px-3 py-1.5 flex items-center justify-between text-xs">
+              <span class="text-emerald-200 font-semibold">✅ Confirman asistencia</span>
+              <strong id="mail-kpi-conf-si" class="text-emerald-300 font-extrabold">—</strong>
+            </div>
+            <div class="rounded-xl bg-rose-500/10 border border-rose-400/25 px-3 py-1.5 flex items-center justify-between text-xs">
+              <span class="text-rose-200 font-semibold">🔓 Cupos liberados</span>
+              <strong id="mail-kpi-conf-no" class="text-rose-300 font-extrabold">—</strong>
+            </div>
+          </div>
+
+          <!-- Paso 1: Correo de prueba -->
+          <div class="rounded-xl bg-slate-900/90 border border-white/15 p-3 space-y-2">
+            <p class="text-[11px] font-bold text-amber-200">1. Enviar correo de prueba (recomendado antes del masivo)</p>
+            <div class="flex gap-2">
+              <input type="email" id="mail-test-email" placeholder="tu.correo@comfamiliar.com"
+                class="flex-1 px-3 py-2 rounded-lg bg-slate-950 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-300">
+              <button onclick="runTestReminderEmail()" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-amber-300/40 text-amber-200 text-xs font-bold shrink-0">
+                🧪 Probar
+              </button>
+            </div>
+          </div>
+
+          <!-- Paso 2: Envío masivo por lotes -->
+          <div class="rounded-xl bg-slate-900/90 border border-amber-300/35 p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[11px] font-bold text-white">2. Envío masivo reanudable por lotes</p>
+              <button onclick="loadReminderStatus()" class="text-[11px] font-bold text-sky-300 hover:text-sky-200">🔄 Actualizar</button>
+            </div>
+            <div class="flex gap-2">
+              <select id="mail-batch-size" class="flex-1 px-3 py-2 rounded-lg bg-slate-950 border border-white/20 text-white text-xs font-semibold">
+                <option value="50">Enviar lote de 50 correos</option>
+                <option value="100" selected>Enviar lote de 100 correos (recomendado)</option>
+                <option value="200">Enviar lote de 200 correos</option>
+                <option value="300">Enviar lote de 300 correos</option>
+              </select>
+              <button id="btn-send-reminders" onclick="runBatchReminderEmails()"
+                class="px-4 py-2 rounded-lg btn-gala-gold text-xs shrink-0">
+                🚀 Enviar Lote
+              </button>
+            </div>
+            <p id="mail-batch-log" class="text-[11px] text-slate-300 min-h-[16px]"></p>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
@@ -938,14 +1031,15 @@
     const APP = {
       config: {
         isOpen: true,
-        aforoMaximo: 1500,
+        modoInscripcion: "PRESTADORES",
+        aforoMaximo: 120,
         inscritosActuales: 0,
-        cuposDisponibles: 1500,
+        cuposDisponibles: 120,
         aforoLleno: false,
         closeReason: null,
         fechaEventoIso: "2026-12-18T17:00:00-05:00",
         fechaFinIso: "2026-12-19T02:00:00-05:00",
-        fechaLimiteTexto: "14 de diciembre de 2026",
+        fechaLimiteTexto: "17 de diciembre de 2026",
         lugarNombre: "Expofuturo – Pabellón",
         lugarCiudad: "Pereira, Risaralda",
         lugarMapsUrl: "https://www.google.com/maps/search/?api=1&query=Expofuturo+Pereira+Risaralda",
@@ -1039,8 +1133,10 @@
       });
     });
 
-    function applyCapacityFullUI(maxCap) {
-      const aforo = Number(maxCap) || Number(APP.config.aforoMaximo) || 1500;
+    function applyCapacityFullUI(maxCap, modo) {
+      const fase = String(modo || APP.config.modoInscripcion || "TODOS").toUpperCase();
+      const esPrestadores = fase === "PRESTADORES";
+      const aforo = Number(maxCap) || Number(APP.config.aforoMaximo) || (esPrestadores ? 120 : 1500);
       const aforoTxt = aforo.toLocaleString("es-CO");
       APP.config.isOpen = false;
       APP.config.aforoLleno = true;
@@ -1049,11 +1145,15 @@
       const btn = document.getElementById("btn-register-landing");
       if (btn) {
         btn.disabled = true;
-        btn.innerHTML = `<span>🎟️ Aforo completo (${aforoTxt} cupos)</span>`;
+        btn.innerHTML = esPrestadores
+          ? `<span>🎟️ Cupos Prestadores completos (${aforoTxt})</span>`
+          : `<span>🎟️ Aforo completo (${aforoTxt} cupos)</span>`;
       }
       const banner = document.getElementById("deadline-banner");
       if (banner) {
-        banner.innerHTML = `<span>🎉</span><span>Se completó el aforo máximo de <strong>${aforoTxt} inscritos</strong>. Si ya te inscribiste, consulta o descarga tu Pase VIP abajo.</span>`;
+        banner.innerHTML = esPrestadores
+          ? `<span>🎉</span><span>Se completaron los <strong>${aforoTxt} cupos para Prestadores de Servicios</strong>. Si ya te inscribiste, consulta o descarga tu Pase VIP abajo.</span>`
+          : `<span>🎉</span><span>Se completó el aforo máximo de <strong>${aforoTxt} inscritos</strong>. Si ya te inscribiste, consulta o descarga tu Pase VIP abajo.</span>`;
       }
     }
 
@@ -1067,8 +1167,16 @@
           const mapsEl = document.getElementById("link-maps-pass");
           if (mapsEl && cfg.lugarMapsUrl) mapsEl.href = cfg.lugarMapsUrl;
 
+          const esPrestadores = String(cfg.modoInscripcion || "TODOS").toUpperCase() === "PRESTADORES";
+          const step1Sub = document.getElementById("reg-step1-subtitle");
+          if (step1Sub) {
+            step1Sub.textContent = esPrestadores
+              ? `Apertura exclusiva de ${cfg.aforoMaximo || 120} cupos para Prestadores de Servicios. Ingresa tu número de cédula (sin puntos ni espacios) para validar tu acceso.`
+              : "Ingresa tu número de cédula (sin puntos ni espacios) para confirmar que haces parte de la familia Comfamiliar.";
+          }
+
           if (cfg.aforoLleno || cfg.closeReason === "CAPACITY") {
-            applyCapacityFullUI(cfg.aforoMaximo);
+            applyCapacityFullUI(cfg.aforoMaximo, cfg.modoInscripcion);
           } else if (!cfg.isOpen) {
             const btn = document.getElementById("btn-register-landing");
             if (btn) {
@@ -1078,6 +1186,13 @@
             const banner = document.getElementById("deadline-banner");
             if (banner) {
               banner.innerHTML = `<span>🔒</span><span>El plazo de inscripción cerró el <strong>${escapeHtml(cfg.fechaLimiteTexto)}</strong>. Si ya te inscribiste, consulta tu Pase VIP abajo.</span>`;
+            }
+          } else if (esPrestadores) {
+            const btn = document.getElementById("btn-register-landing");
+            if (btn) btn.innerHTML = "<span>✨ Inscripción Prestadores de Servicios</span>";
+            const banner = document.getElementById("deadline-banner");
+            if (banner) {
+              banner.innerHTML = `<span>✨</span><span><strong>Prestadores de Servicios:</strong> quedan <strong>${cfg.cuposDisponibles} de ${cfg.aforoMaximo} cupos</strong> (hasta el ${escapeHtml(cfg.fechaLimiteTexto)}).</span>`;
             }
           } else if (typeof cfg.cuposDisponibles === "number" && cfg.cuposDisponibles > 0 && cfg.cuposDisponibles <= 150) {
             const banner = document.getElementById("deadline-banner");
@@ -1306,10 +1421,12 @@
           } else if (res.status === "ALREADY_REGISTERED") {
             document.getElementById("reg-already-msg").textContent = `¡Hola ${res.nombre || ""}! Ya cuentas con inscripción activa para Fiesta Blanca 2026.`;
             document.getElementById("reg-already-box").classList.remove("hidden");
+          } else if (res.status === "DIRECT_CLOSED") {
+            showToast(res.message || "La inscripción de personal directo ya finalizó. Esta fase es exclusiva para prestadores de servicios.", "warning");
           } else if (res.status === "CAPACITY_FULL") {
-            applyCapacityFullUI(res.aforoMaximo);
+            applyCapacityFullUI(res.aforoMaximo, res.modoInscripcion);
             showView("view-landing");
-            showToast(res.message || "Se ha completado el aforo máximo de 1.500 inscritos.", "warning");
+            showToast(res.message || "Se ha completado el cupo habilitado.", "warning");
           } else {
             showToast(res.message || "No se pudo validar tu cédula.", "error");
           }
@@ -1355,9 +1472,9 @@
             showView("view-pass");
             showToast(res.message, res.correoEnviado ? "success" : "warning");
           } else if (res && res.capacityFull) {
-            applyCapacityFullUI(res.aforoMaximo);
+            applyCapacityFullUI(res.aforoMaximo, res.modoInscripcion);
             showView("view-landing");
-            showToast(res.message || "Se ha completado el aforo máximo de 1.500 inscritos.", "warning");
+            showToast(res.message || "Se ha completado el cupo habilitado.", "warning");
           } else {
             showToast((res && res.message) || "No se pudo completar el registro.", "error");
           }
@@ -1723,6 +1840,7 @@
             const isSup = res.role === "SUPERVISOR";
             document.getElementById("btn-open-raffle").classList.toggle("hidden", !isSup);
             document.getElementById("tab-btn-contingencia").classList.toggle("hidden", !isSup);
+            document.getElementById("tab-btn-correos").classList.toggle("hidden", !isSup);
             document.getElementById("btn-export-asistentes").classList.toggle("hidden", !isSup);
             document.getElementById("btn-export-todos").classList.toggle("hidden", !isSup);
 
@@ -1740,13 +1858,14 @@
     }
 
     function switchStaffTab(tab) {
-      ["scan", "manual", "contingencia"].forEach(t => {
+      ["scan", "manual", "contingencia", "correos"].forEach(t => {
         document.getElementById("staff-tab-" + t).classList.toggle("hidden", t !== tab);
         const btn = document.getElementById("tab-btn-" + t);
         if (btn) {
+          const hideSupOnly = (t === "contingencia" || t === "correos") && APP.staffRole !== "SUPERVISOR";
           btn.className = (t === tab)
             ? "py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition"
-            : "py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition" + (t === "contingencia" && APP.staffRole !== "SUPERVISOR" ? " hidden" : "");
+            : "py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition" + (hideSupOnly ? " hidden" : "");
         }
       });
 
@@ -1758,6 +1877,108 @@
           if (qi) qi.focus();
         }, 120);
       }
+
+      if (tab === "correos" && APP.staffRole === "SUPERVISOR") {
+        loadReminderStatus();
+      }
+    }
+
+    // =========================================================================
+    // ENVÍO DE CORREOS RECORDATORIO Y RECOMENDACIONES (SOLO SUPERVISOR)
+    // =========================================================================
+    function updateReminderKPIs(res) {
+      if (!res) return;
+      document.getElementById("mail-kpi-total").textContent = res.totalInscritos ?? "—";
+      document.getElementById("mail-kpi-sent").textContent = res.enviados ?? "—";
+      document.getElementById("mail-kpi-pending").textContent = res.pendientes ?? "—";
+      document.getElementById("mail-kpi-quota").textContent = (typeof res.cupoDiarioRestante === "number" && res.cupoDiarioRestante >= 0)
+        ? res.cupoDiarioRestante : "—";
+      const siEl = document.getElementById("mail-kpi-conf-si");
+      const noEl = document.getElementById("mail-kpi-conf-no");
+      if (siEl) siEl.textContent = res.confirmadosSi ?? "—";
+      if (noEl) noEl.textContent = res.confirmadosNo ?? "—";
+    }
+
+    function loadReminderStatus() {
+      if (APP.staffRole !== "SUPERVISOR") return;
+      document.getElementById("mail-batch-log").textContent = "Consultando estado de envíos y cupo diario...";
+      google.script.run
+        .withSuccessHandler((res) => {
+          if (res && res.success) {
+            updateReminderKPIs(res);
+            document.getElementById("mail-batch-log").textContent =
+              res.pendientes > 0
+                ? `Listo para enviar: ${res.pendientes} inscritos pendientes (${res.sinCorreo || 0} sin correo válido).`
+                : "🎉 Todos los inscritos con correo válido ya recibieron el recordatorio.";
+          } else {
+            document.getElementById("mail-batch-log").textContent = (res && res.message) || "No se pudo consultar.";
+          }
+        })
+        .withFailureHandler((err) => {
+          document.getElementById("mail-batch-log").textContent = "Error: " + err.message;
+        })
+        .obtenerEstadoRecordatorios(APP.staffPass);
+    }
+
+    function runTestReminderEmail() {
+      if (APP.staffRole !== "SUPERVISOR") return;
+      const email = document.getElementById("mail-test-email").value.trim();
+      if (!email || !email.includes("@")) {
+        return showToast("Ingresa un correo electrónico válido para la prueba.", "warning");
+      }
+      setLoading(true, "Enviando correo de prueba...");
+      google.script.run
+        .withSuccessHandler((res) => {
+          setLoading(false);
+          if (res && res.success) {
+            showToast(res.message, "success");
+            if (typeof res.cupoDiarioRestante === "number" && res.cupoDiarioRestante >= 0) {
+              document.getElementById("mail-kpi-quota").textContent = res.cupoDiarioRestante;
+            }
+          } else {
+            showToast((res && res.message) || "No se pudo enviar la prueba.", "error");
+          }
+        })
+        .withFailureHandler((err) => {
+          setLoading(false);
+          showToast("Error: " + err.message, "error");
+        })
+        .enviarPruebaRecordatorio(email, APP.staffPass);
+    }
+
+    function runBatchReminderEmails() {
+      if (APP.staffRole !== "SUPERVISOR") return;
+      const qty = parseInt(document.getElementById("mail-batch-size").value, 10) || 100;
+      const pendingTxt = document.getElementById("mail-kpi-pending").textContent;
+      if (!confirm(`¿Confirmas enviar un lote de hasta ${qty} correos recordatorio a los inscritos pendientes (${pendingTxt} pendientes)?\n\nLos ya enviados no se duplican.`)) {
+        return;
+      }
+
+      const btn = document.getElementById("btn-send-reminders");
+      btn.disabled = true;
+      setLoading(true, `Enviando lote de hasta ${qty} correos recordatorio... (no cierres esta ventana)`);
+
+      google.script.run
+        .withSuccessHandler((res) => {
+          setLoading(false);
+          btn.disabled = false;
+          if (res && res.success) {
+            updateReminderKPIs(res);
+            document.getElementById("mail-batch-log").textContent = res.message;
+            showToast(res.message, "success");
+          } else {
+            const msg = (res && res.message) || "Error enviando lote.";
+            document.getElementById("mail-batch-log").textContent = msg;
+            showToast(msg, "error");
+          }
+        })
+        .withFailureHandler((err) => {
+          setLoading(false);
+          btn.disabled = false;
+          document.getElementById("mail-batch-log").textContent = "Error: " + err.message;
+          showToast("Error de conexión: " + err.message, "error");
+        })
+        .enviarLoteRecordatorios(qty, APP.staffPass);
     }
 
     function setScanMode(mode) {
@@ -2025,15 +2246,17 @@
           }
           box.innerHTML = res.results.map(r => {
             const inOk = r.estadoIngreso.includes("INGRESADO");
+            const canc = Boolean(r.cancelado);
             return `
-              <div class="rounded-2xl bg-white/5 border border-white/10 p-3 flex items-center justify-between gap-3">
+              <div class="rounded-2xl ${canc ? "bg-rose-950/50 border-rose-400/45" : "bg-white/5 border-white/10"} border p-3 flex items-center justify-between gap-3">
                 <div>
                   <p class="text-sm font-bold text-white leading-tight">${escapeHtml(r.nombre)}</p>
                   <p class="text-[11px] text-slate-300">C.C. ${escapeHtml(r.cedula)} · ${escapeHtml(r.area)}</p>
+                  ${canc ? '<p class="text-[10px] font-bold text-rose-300 mt-0.5">⛔ Canceló por correo (No asiste · QR bloqueado)</p>' : ""}
                 </div>
-                <button onclick="manualAction('${r.cedula}','INGRESO')" ${inOk ? "disabled" : ""}
-                  class="py-2 px-3.5 rounded-xl text-xs font-bold shrink-0 ${inOk ? "bg-emerald-900/50 text-emerald-300 border border-emerald-500/40" : "bg-emerald-600 hover:bg-emerald-500 text-white"}">
-                  ${inOk ? "Ingresó ✓" : "✅ Marcar Ingreso"}
+                <button onclick="manualAction('${r.cedula}','INGRESO')" ${(inOk || canc) ? "disabled" : ""}
+                  class="py-2 px-3.5 rounded-xl text-xs font-bold shrink-0 ${canc ? "bg-rose-900/60 text-rose-200 border border-rose-500/40 cursor-not-allowed" : (inOk ? "bg-emerald-900/50 text-emerald-300 border border-emerald-500/40" : "bg-emerald-600 hover:bg-emerald-500 text-white")}">
+                  ${canc ? "⛔ Cancelado" : (inOk ? "Ingresó ✓" : "✅ Marcar Ingreso")}
                 </button>
               </div>`;
           }).join("");
@@ -2144,6 +2367,9 @@
       const total = rows.length;
       const ingresos = rows.filter(d => d.i === 1).length;
       const pct = total > 0 ? Math.round((ingresos / total) * 100) : 0;
+      const confSi = rows.filter(d => d.c === "SI").length;
+      const liberados = rows.filter(d => d.c === "NO").length;
+      const pctConfSi = total > 0 ? Math.round((confSi / total) * 100) : 0;
 
       document.getElementById("kpi-total").textContent = total;
       const base = APP.statsMeta.totalEmpleadosBase || 0;
@@ -2151,6 +2377,13 @@
       document.getElementById("kpi-ingreso").textContent = ingresos;
       document.getElementById("kpi-percent").textContent = pct + "%";
       document.getElementById("kpi-rifas").textContent = APP.statsMeta.ganadoresConfirmados || 0;
+
+      const confSiEl = document.getElementById("kpi-conf-si");
+      const confSiPctEl = document.getElementById("kpi-conf-si-pct");
+      const libEl = document.getElementById("kpi-liberados");
+      if (confSiEl) confSiEl.textContent = confSi;
+      if (confSiPctEl) confSiPctEl.textContent = `${pctConfSi}% de inscritos confirmaron por correo`;
+      if (libEl) libEl.textContent = liberados;
 
       renderChartAreaCompare(rows);
       renderChartLlegadas(rows);
