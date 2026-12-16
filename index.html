@@ -1559,10 +1559,10 @@
         correctLevel: QRCode.CorrectLevel.M
       });
 
-      updatePassBadges(reg.estadoIngreso, reg.habilitadoRifa);
+      updatePassBadges(reg.estadoIngreso, reg.habilitadoRifa, reg.esPrestador);
     }
 
-    function updatePassBadges(ingreso, habilitadoRifa) {
+    function updatePassBadges(ingreso, habilitadoRifa, esPrestador) {
       const el = document.getElementById("badge-ingreso");
       const ok = ingreso && ingreso.includes("INGRESADO");
       if (ok) {
@@ -1574,7 +1574,15 @@
       }
 
       const rifaBox = document.getElementById("badge-rifa-box");
-      if (habilitadoRifa) {
+      if (esPrestador) {
+        if (ok) {
+          rifaBox.className = "rounded-xl p-2.5 text-center text-xs font-bold bg-emerald-50 border border-emerald-300 text-emerald-900";
+          rifaBox.innerHTML = "✅ ¡Ingreso confirmado! Disfruta nuestra gran noche de <strong>Fiesta Blanca 2026</strong>.";
+        } else {
+          rifaBox.className = "rounded-xl p-2.5 text-center text-xs bg-amber-50/70 border border-amber-200 text-amber-900";
+          rifaBox.innerHTML = "🤍 Presenta este <strong>Pase VIP con código QR</strong> al ingreso en Expofuturo.";
+        }
+      } else if (habilitadoRifa) {
         rifaBox.className = "rounded-xl p-2.5 text-center text-xs font-bold bg-gradient-to-r from-amber-100 via-yellow-50 to-amber-100 border border-amber-400 text-amber-950";
         rifaBox.innerHTML = "🏆 ¡Ingreso confirmado! Ya participas en las <strong>rifas de la noche</strong>.";
       } else {
@@ -1591,7 +1599,7 @@
           if (res && res.success) {
             APP.currentUser.estadoIngreso = res.estadoIngreso;
             APP.currentUser.habilitadoRifa = res.habilitadoRifa;
-            updatePassBadges(res.estadoIngreso, res.habilitadoRifa);
+            updatePassBadges(res.estadoIngreso, res.habilitadoRifa, APP.currentUser.esPrestador);
             if (showFeedback) showToast("Estado de tu Pase VIP actualizado.", "info");
           }
         })
