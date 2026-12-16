@@ -920,17 +920,29 @@
           </form>
         </div>
 
-        <!-- TAB 4: ENVÍO DE CORREOS RECORDATORIO Y RECOMENDACIONES (SOLO SUPERVISOR) -->
+        <!-- TAB 4: ENVÍO DE CORREOS (INVITACIÓN PRESTADORES + RECORDATORIO INSCRITOS) -->
         <div id="staff-tab-correos" class="hidden space-y-3">
-          <div class="rounded-xl bg-sky-500/15 border border-sky-400/40 p-3 text-xs text-sky-100 space-y-1">
-            <p class="font-bold text-sky-200">📧 Recordatorio Oficial + Enlace Ticket QR + Recomendaciones</p>
-            <p class="text-[11px] text-sky-100/85">Envía a los inscritos confirmados el recordatorio del evento (viernes 18 dic · 5:00 p. m. Expofuturo), el enlace de descarga del ticket y las 7 instrucciones oficiales. Registra cada envío en la columna R para nunca duplicar.</p>
+          <!-- Selector de campaña -->
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-amber-300/30">
+            <button id="btn-camp-prest" onclick="switchMailCampaign('prestadores')"
+              class="py-2 px-2 rounded-lg text-[11px] font-extrabold bg-amber-400 text-slate-950 transition">
+              📨 Invitación Prestadores
+            </button>
+            <button id="btn-camp-rec" onclick="switchMailCampaign('recordatorio')"
+              class="py-2 px-2 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition">
+              📌 Recordatorio Inscritos
+            </button>
+          </div>
+
+          <div id="mail-campaign-desc" class="rounded-xl bg-amber-500/15 border border-amber-400/40 p-3 text-xs text-amber-100 space-y-1">
+            <p class="font-bold text-amber-200">📨 Invitación de Inscripción — Prestadores de Servicios (120 cupos)</p>
+            <p class="text-[11px] text-amber-100/85">Lee la pestaña <strong>Prestadores</strong>, omite a quienes ya se inscribieron y marca cada envío en <em>Estado Invitacion</em> para nunca duplicar.</p>
           </div>
 
           <!-- KPIs de envío -->
           <div class="grid grid-cols-4 gap-2 text-center">
             <div class="rounded-xl bg-white/5 border border-white/10 p-2">
-              <p class="text-[9px] uppercase text-slate-300">Inscritos</p>
+              <p id="mail-kpi-total-lbl" class="text-[9px] uppercase text-slate-300">Base Prest.</p>
               <p id="mail-kpi-total" class="text-base font-extrabold text-white">—</p>
             </div>
             <div class="rounded-xl bg-emerald-500/15 border border-emerald-400/30 p-2">
@@ -947,8 +959,8 @@
             </div>
           </div>
 
-          <!-- KPIs de confirmación desde correo (Columna S) -->
-          <div class="grid grid-cols-2 gap-2 text-center">
+          <!-- KPIs de confirmación desde correo (solo visible en campaña Recordatorio) -->
+          <div id="mail-conf-row" class="hidden grid grid-cols-2 gap-2 text-center">
             <div class="rounded-xl bg-emerald-500/10 border border-emerald-400/25 px-3 py-1.5 flex items-center justify-between text-xs">
               <span class="text-emerald-200 font-semibold">✅ Confirman asistencia</span>
               <strong id="mail-kpi-conf-si" class="text-emerald-300 font-extrabold">—</strong>
@@ -1884,101 +1896,166 @@
     }
 
     // =========================================================================
-    // ENVÍO DE CORREOS RECORDATORIO Y RECOMENDACIONES (SOLO SUPERVISOR)
+    // ENVÍO DE CORREOS (INVITACIÓN PRESTADORES + RECORDATORIO INSCRITOS)
     // =========================================================================
+    let MAIL_CAMPAIGN = "prestadores"; // "prestadores" | "recordatorio"
+
+    function switchMailCampaign(camp) {
+      MAIL_CAMPAIGN = camp === "recordatorio" ? "recordatorio" : "prestadores";
+      const esPrest = MAIL_CAMPAIGN === "prestadores";
+
+      const btnP = document.getElementById("btn-camp-prest");
+      const btnR = document.getElementById("btn-camp-rec");
+      if (btnP) btnP.className = esPrest
+        ? "py-2 px-2 rounded-lg text-[11px] font-extrabold bg-amber-400 text-slate-950 transition"
+        : "py-2 px-2 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition";
+      if (btnR) btnR.className = !esPrest
+        ? "py-2 px-2 rounded-lg text-[11px] font-extrabold bg-amber-400 text-slate-950 transition"
+        : "py-2 px-2 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition";
+
+      const desc = document.getElementById("mail-campaign-desc");
+      if (desc) {
+        if (esPrest) {
+          desc.className = "rounded-xl bg-amber-500/15 border border-amber-400/40 p-3 text-xs text-amber-100 space-y-1";
+          desc.innerHTML = `<p class="font-bold text-amber-200">📨 Invitación de Inscripción — Prestadores de Servicios (120 cupos)</p>
+            <p class="text-[11px] text-amber-100/85">Lee la pestaña <strong>Prestadores</strong>, omite a quienes ya se inscribieron y marca cada envío en <em>Estado Invitacion</em> para nunca duplicar.</p>`;
+        } else {
+          desc.className = "rounded-xl bg-sky-500/15 border border-sky-400/40 p-3 text-xs text-sky-100 space-y-1";
+          desc.innerHTML = `<p class="font-bold text-sky-200">📌 Recordatorio Oficial + Ticket QR + Confirmación + Recomendaciones</p>
+            <p class="text-[11px] text-sky-100/85">Envía a los inscritos de <strong>Registros</strong> el recordatorio del viernes 18 dic, los botones de confirmación (columna S) y las 7 instrucciones oficiales.</p>`;
+        }
+      }
+
+      const totLbl = document.getElementById("mail-kpi-total-lbl");
+      if (totLbl) totLbl.textContent = esPrest ? "Base Prest." : "Inscritos";
+      const confRow = document.getElementById("mail-conf-row");
+      if (confRow) confRow.classList.toggle("hidden", esPrest);
+
+      loadReminderStatus();
+    }
+
     function updateReminderKPIs(res) {
       if (!res) return;
-      document.getElementById("mail-kpi-total").textContent = res.totalInscritos ?? "—";
+      const esPrest = MAIL_CAMPAIGN === "prestadores";
+      document.getElementById("mail-kpi-total").textContent = esPrest ? (res.totalBase ?? "—") : (res.totalInscritos ?? "—");
       document.getElementById("mail-kpi-sent").textContent = res.enviados ?? "—";
       document.getElementById("mail-kpi-pending").textContent = res.pendientes ?? "—";
       document.getElementById("mail-kpi-quota").textContent = (typeof res.cupoDiarioRestante === "number" && res.cupoDiarioRestante >= 0)
         ? res.cupoDiarioRestante : "—";
-      const siEl = document.getElementById("mail-kpi-conf-si");
-      const noEl = document.getElementById("mail-kpi-conf-no");
-      if (siEl) siEl.textContent = res.confirmadosSi ?? "—";
-      if (noEl) noEl.textContent = res.confirmadosNo ?? "—";
+      if (!esPrest) {
+        const siEl = document.getElementById("mail-kpi-conf-si");
+        const noEl = document.getElementById("mail-kpi-conf-no");
+        if (siEl) siEl.textContent = res.confirmadosSi ?? "—";
+        if (noEl) noEl.textContent = res.confirmadosNo ?? "—";
+      }
     }
 
     function loadReminderStatus() {
       if (APP.staffRole !== "SUPERVISOR") return;
-      document.getElementById("mail-batch-log").textContent = "Consultando estado de envíos y cupo diario...";
-      google.script.run
-        .withSuccessHandler((res) => {
-          if (res && res.success) {
-            updateReminderKPIs(res);
+      const esPrest = MAIL_CAMPAIGN === "prestadores";
+      document.getElementById("mail-batch-log").textContent = esPrest
+        ? "Consultando base Prestadores y cupo diario..."
+        : "Consultando estado de recordatorios y cupo diario...";
+
+      const onOk = (res) => {
+        if (res && res.success) {
+          updateReminderKPIs(res);
+          if (esPrest) {
+            document.getElementById("mail-batch-log").textContent =
+              res.pendientes > 0
+                ? `Listo: ${res.pendientes} prestadores pendientes por invitar (${res.inscritosPrest || 0}/${res.cupoPrestadores || 120} ya inscritos · ${res.sinCorreo || 0} sin correo).`
+                : `🎉 Todos los prestadores con correo válido ya fueron invitados (${res.inscritosPrest || 0}/${res.cupoPrestadores || 120} inscritos).`;
+          } else {
             document.getElementById("mail-batch-log").textContent =
               res.pendientes > 0
                 ? `Listo para enviar: ${res.pendientes} inscritos pendientes (${res.sinCorreo || 0} sin correo válido).`
                 : "🎉 Todos los inscritos con correo válido ya recibieron el recordatorio.";
-          } else {
-            document.getElementById("mail-batch-log").textContent = (res && res.message) || "No se pudo consultar.";
           }
-        })
-        .withFailureHandler((err) => {
-          document.getElementById("mail-batch-log").textContent = "Error: " + err.message;
-        })
-        .obtenerEstadoRecordatorios(APP.staffPass);
+        } else {
+          document.getElementById("mail-batch-log").textContent = (res && res.message) || "No se pudo consultar.";
+        }
+      };
+      const onErr = (err) => {
+        document.getElementById("mail-batch-log").textContent = "Error: " + err.message;
+      };
+
+      if (esPrest) {
+        google.script.run.withSuccessHandler(onOk).withFailureHandler(onErr).obtenerEstadoInvitacionPrestadores(APP.staffPass);
+      } else {
+        google.script.run.withSuccessHandler(onOk).withFailureHandler(onErr).obtenerEstadoRecordatorios(APP.staffPass);
+      }
     }
 
     function runTestReminderEmail() {
       if (APP.staffRole !== "SUPERVISOR") return;
+      const esPrest = MAIL_CAMPAIGN === "prestadores";
       const email = document.getElementById("mail-test-email").value.trim();
       if (!email || !email.includes("@")) {
         return showToast("Ingresa un correo electrónico válido para la prueba.", "warning");
       }
-      setLoading(true, "Enviando correo de prueba...");
-      google.script.run
-        .withSuccessHandler((res) => {
-          setLoading(false);
-          if (res && res.success) {
-            showToast(res.message, "success");
-            if (typeof res.cupoDiarioRestante === "number" && res.cupoDiarioRestante >= 0) {
-              document.getElementById("mail-kpi-quota").textContent = res.cupoDiarioRestante;
-            }
-          } else {
-            showToast((res && res.message) || "No se pudo enviar la prueba.", "error");
+      setLoading(true, esPrest ? "Enviando prueba de Invitación Prestadores..." : "Enviando prueba de Recordatorio...");
+      const onOk = (res) => {
+        setLoading(false);
+        if (res && res.success) {
+          showToast(res.message, "success");
+          if (typeof res.cupoDiarioRestante === "number" && res.cupoDiarioRestante >= 0) {
+            document.getElementById("mail-kpi-quota").textContent = res.cupoDiarioRestante;
           }
-        })
-        .withFailureHandler((err) => {
-          setLoading(false);
-          showToast("Error: " + err.message, "error");
-        })
-        .enviarPruebaRecordatorio(email, APP.staffPass);
+        } else {
+          showToast((res && res.message) || "No se pudo enviar la prueba.", "error");
+        }
+      };
+      const onErr = (err) => {
+        setLoading(false);
+        showToast("Error: " + err.message, "error");
+      };
+
+      if (esPrest) {
+        google.script.run.withSuccessHandler(onOk).withFailureHandler(onErr).enviarPruebaInvitacionPrestador(email, APP.staffPass);
+      } else {
+        google.script.run.withSuccessHandler(onOk).withFailureHandler(onErr).enviarPruebaRecordatorio(email, APP.staffPass);
+      }
     }
 
     function runBatchReminderEmails() {
       if (APP.staffRole !== "SUPERVISOR") return;
+      const esPrest = MAIL_CAMPAIGN === "prestadores";
       const qty = parseInt(document.getElementById("mail-batch-size").value, 10) || 100;
       const pendingTxt = document.getElementById("mail-kpi-pending").textContent;
-      if (!confirm(`¿Confirmas enviar un lote de hasta ${qty} correos recordatorio a los inscritos pendientes (${pendingTxt} pendientes)?\n\nLos ya enviados no se duplican.`)) {
+      const labelCamp = esPrest ? "INVITACIÓN DE INSCRIPCIÓN a Prestadores" : "RECORDATORIO + RECOMENDACIONES a Inscritos";
+      if (!confirm(`¿Confirmas enviar un lote de hasta ${qty} correos de ${labelCamp} (${pendingTxt} pendientes)?\n\nLos ya enviados no se duplican.`)) {
         return;
       }
 
       const btn = document.getElementById("btn-send-reminders");
       btn.disabled = true;
-      setLoading(true, `Enviando lote de hasta ${qty} correos recordatorio... (no cierres esta ventana)`);
+      setLoading(true, `Enviando lote de hasta ${qty} correos... (no cierres esta ventana)`);
 
-      google.script.run
-        .withSuccessHandler((res) => {
-          setLoading(false);
-          btn.disabled = false;
-          if (res && res.success) {
-            updateReminderKPIs(res);
-            document.getElementById("mail-batch-log").textContent = res.message;
-            showToast(res.message, "success");
-          } else {
-            const msg = (res && res.message) || "Error enviando lote.";
-            document.getElementById("mail-batch-log").textContent = msg;
-            showToast(msg, "error");
-          }
-        })
-        .withFailureHandler((err) => {
-          setLoading(false);
-          btn.disabled = false;
-          document.getElementById("mail-batch-log").textContent = "Error: " + err.message;
-          showToast("Error de conexión: " + err.message, "error");
-        })
-        .enviarLoteRecordatorios(qty, APP.staffPass);
+      const onOk = (res) => {
+        setLoading(false);
+        btn.disabled = false;
+        if (res && res.success) {
+          updateReminderKPIs(res);
+          document.getElementById("mail-batch-log").textContent = res.message;
+          showToast(res.message, "success");
+        } else {
+          const msg = (res && res.message) || "Error enviando lote.";
+          document.getElementById("mail-batch-log").textContent = msg;
+          showToast(msg, "error");
+        }
+      };
+      const onErr = (err) => {
+        setLoading(false);
+        btn.disabled = false;
+        document.getElementById("mail-batch-log").textContent = "Error: " + err.message;
+        showToast("Error de conexión: " + err.message, "error");
+      };
+
+      if (esPrest) {
+        google.script.run.withSuccessHandler(onOk).withFailureHandler(onErr).enviarLoteInvitacionPrestadores(qty, APP.staffPass);
+      } else {
+        google.script.run.withSuccessHandler(onOk).withFailureHandler(onErr).enviarLoteRecordatorios(qty, APP.staffPass);
+      }
     }
 
     function setScanMode(mode) {
