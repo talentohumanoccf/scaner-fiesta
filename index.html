@@ -889,6 +889,9 @@
         <label class="block text-[11px] uppercase tracking-wider text-amber-200/80 font-semibold mb-1">Cantidad de Ganadores</label>
         <select id="raffle-qty" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-amber-300/35 text-white text-sm font-semibold focus:outline-none">
           <option value="1">1 Ganador (Modo Suspenso)</option>
+          <option value="2">2 Ganadores en bloque</option>
+          <option value="3">3 Ganadores en bloque</option>
+          <option value="4">4 Ganadores en bloque</option>
           <option value="5">5 Ganadores en bloque</option>
           <option value="10">10 Ganadores en bloque</option>
           <option value="20">20 Ganadores en bloque</option>
@@ -920,19 +923,56 @@
         </p>
       </div>
 
+      <!-- Barra de control individual para múltiples ganadores -->
+      <div id="raffle-multi-toolbar" class="hidden w-full flex flex-wrap items-center justify-between gap-2 bg-slate-900/70 border border-white/15 rounded-2xl px-3.5 py-2.5 mb-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold">
+            ✅ Presentes: <strong id="raffle-count-ok">0</strong>
+          </span>
+          <span class="px-2.5 py-1 rounded-full bg-red-500/20 border border-red-400/40 text-red-200 font-bold">
+            ❌ Ausentes: <strong id="raffle-count-abs">0</strong>
+          </span>
+          <span class="text-slate-300 hidden sm:inline">· Marca individualmente quién está presente o ausente</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="setAllPendingWinnersStatus('CONFIRMADO')"
+            class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 font-bold text-[11px]">
+            Todos presentes
+          </button>
+          <button type="button" onclick="setAllPendingWinnersStatus('AUSENTE')"
+            class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/35 border border-red-400/40 text-red-200 font-bold text-[11px]">
+            Todos ausentes
+          </button>
+        </div>
+      </div>
+
       <!-- Resultado múltiple -->
-      <div id="raffle-multi-box" class="hidden w-full max-h-72 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-left mt-2 pr-1"></div>
+      <div id="raffle-multi-box" class="hidden w-full max-h-[420px] overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-left mt-1 pr-1"></div>
 
       <!-- Botones de Confirmación / Re-sorteo -->
-      <div id="raffle-actions" class="hidden flex flex-wrap items-center justify-center gap-3 mt-6 pt-5 border-t border-white/15 w-full">
-        <button onclick="guardarResultadoRifa('CONFIRMADO')"
-          class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg">
-          ✅ Confirmar Ganador(es) en Acta
-        </button>
-        <button onclick="guardarResultadoRifa('AUSENTE')"
-          class="px-5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-300 text-amber-200 font-bold text-sm">
-          ↩️ Ausente (Registrar y Re-sortear)
-        </button>
+      <div id="raffle-actions" class="hidden w-full mt-6 pt-5 border-t border-white/15">
+        <!-- Modo 1 ganador -->
+        <div id="raffle-actions-single" class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="guardarResultadoRifa('CONFIRMADO')"
+            class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg">
+            ✅ Confirmar Ganador en Acta
+          </button>
+          <button onclick="guardarResultadoRifa('AUSENTE')"
+            class="px-5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-300 text-amber-200 font-bold text-sm">
+            ↩️ Ausente (Registrar y Re-sortear)
+          </button>
+        </div>
+        <!-- Modo múltiples ganadores (validación individual) -->
+        <div id="raffle-actions-multi" class="hidden flex flex-wrap items-center justify-center gap-3">
+          <button id="btn-save-multi" onclick="guardarResultadoRifaMixto(false)"
+            class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg">
+            ✅ Confirmar Ganadores en Acta
+          </button>
+          <button id="btn-save-and-redraw" onclick="guardarResultadoRifaMixto(true)"
+            class="hidden px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-lg">
+            🔄 Guardar Acta y Re-sortear solo Ausentes
+          </button>
+        </div>
       </div>
     </div>
 
@@ -2822,7 +2862,7 @@
       loadRaffleData();
     }
 
-    function loadRaffleData() {
+    function loadRaffleData(onLoaded) {
       setLoading(true, "Sincronizando urna digital con ingresos confirmados...");
       google.script.run
         .withSuccessHandler((res) => {
@@ -2832,6 +2872,7 @@
           APP.raffleHistory = res.historial || [];
           document.getElementById("raffle-eligible-count").textContent = APP.raffleEligible.length;
           renderRaffleHistory();
+          if (typeof onLoaded === "function") onLoaded();
         })
         .withFailureHandler((err) => {
           setLoading(false);
@@ -2840,33 +2881,46 @@
         .obtenerDatosRifa(APP.staffPass);
     }
 
-    function iniciarSorteo() {
+    function iniciarSorteo(overrideQty, excludeCedulas) {
       if (APP.isSpinning) return;
-      const qty = parseInt(document.getElementById("raffle-qty").value, 10) || 1;
-      if (APP.raffleEligible.length === 0) {
+      const qty = (typeof overrideQty === "number" && overrideQty > 0)
+        ? overrideQty
+        : (parseInt(document.getElementById("raffle-qty").value, 10) || 1);
+
+      const excludeSet = new Set(Array.isArray(excludeCedulas) ? excludeCedulas.map(String) : []);
+      let poolSource = APP.raffleEligible.filter(p => !excludeSet.has(String(p.cedula)));
+      if (poolSource.length < qty && excludeSet.size > 0) {
+        poolSource = [...APP.raffleEligible];
+      }
+
+      if (poolSource.length === 0) {
         return showToast("No hay asistentes elegibles disponibles en la urna.", "warning");
       }
-      if (APP.raffleEligible.length < qty) {
-        return showToast(`Solo quedan ${APP.raffleEligible.length} elegibles en la urna.`, "warning");
+      if (poolSource.length < qty) {
+        return showToast(`Solo quedan ${poolSource.length} elegibles disponibles en la urna.`, "warning");
       }
 
       APP.isSpinning = true;
       APP.pendingWinners = [];
       document.getElementById("btn-spin-raffle").disabled = true;
       document.getElementById("raffle-actions").classList.add("hidden");
+      document.getElementById("raffle-multi-toolbar").classList.add("hidden");
       document.getElementById("raffle-multi-box").classList.add("hidden");
       document.getElementById("raffle-single-box").classList.remove("hidden");
-      document.getElementById("raffle-stage-label").textContent = "✨ SORTEANDO ENTRE ASISTENTES EN EXPOFUTURO... ✨";
+      document.getElementById("raffle-stage-label").textContent =
+        (typeof overrideQty === "number" && overrideQty > 0)
+          ? `🔄 RE-SORTEANDO ${qty} REEMPLAZO(S) DE AUSENTES... ✨`
+          : "✨ SORTEANDO ENTRE ASISTENTES EN EXPOFUTURO... ✨";
 
       const nameEl = document.getElementById("raffle-display-name");
       const subEl = document.getElementById("raffle-display-sub");
 
       // Selección aleatoria criptográfica Fisher-Yates sin reemplazo
-      const pool = [...APP.raffleEligible];
+      const pool = [...poolSource];
       const selected = [];
       for (let i = 0; i < qty; i++) {
         const randIdx = cryptoRandInt(pool.length);
-        selected.push(pool.splice(randIdx, 1)[0]);
+        selected.push({ ...pool.splice(randIdx, 1)[0], estado: "CONFIRMADO" });
       }
 
       // Animación tipo ruleta con desaceleración
@@ -2874,7 +2928,7 @@
       const totalSteps = 28;
       function spinFrame() {
         step++;
-        const sample = APP.raffleEligible[Math.floor(Math.random() * APP.raffleEligible.length)];
+        const sample = poolSource[Math.floor(Math.random() * poolSource.length)];
         nameEl.textContent = sample.nombre;
         subEl.textContent = sample.area + (sample.proceso ? " · " + sample.proceso : "");
         playTone("tick");
@@ -2893,16 +2947,15 @@
             const w = selected[0];
             nameEl.textContent = w.nombre;
             subEl.textContent = `${w.area}${w.proceso ? " · " + w.proceso : ""} · C.C. ***${w.cedula.slice(-4)}`;
+            document.getElementById("raffle-actions-single").classList.remove("hidden");
+            document.getElementById("raffle-actions-multi").classList.add("hidden");
           } else {
             document.getElementById("raffle-single-box").classList.add("hidden");
-            const multi = document.getElementById("raffle-multi-box");
-            multi.innerHTML = selected.map((w, idx) => `
-              <div class="rounded-2xl bg-white/10 border border-amber-300/45 p-3">
-                <div class="text-[10px] font-bold text-amber-300 uppercase">Ganador #${idx + 1}</div>
-                <div class="text-sm font-extrabold text-white leading-snug mt-0.5">${escapeHtml(w.nombre)}</div>
-                <div class="text-[11px] text-blue-100/80">${escapeHtml(w.area)} · ***${w.cedula.slice(-4)}</div>
-              </div>`).join("");
-            multi.classList.remove("hidden");
+            document.getElementById("raffle-multi-toolbar").classList.remove("hidden");
+            document.getElementById("raffle-multi-box").classList.remove("hidden");
+            document.getElementById("raffle-actions-single").classList.add("hidden");
+            document.getElementById("raffle-actions-multi").classList.remove("hidden");
+            renderMultiWinnerCards();
           }
 
           document.getElementById("raffle-actions").classList.remove("hidden");
@@ -2911,6 +2964,96 @@
         }
       }
       spinFrame();
+    }
+
+    function renderMultiWinnerCards() {
+      const multi = document.getElementById("raffle-multi-box");
+      multi.innerHTML = APP.pendingWinners.map((w, idx) => {
+        const isPresent = w.estado !== "AUSENTE";
+        const cardStyle = isPresent
+          ? "bg-emerald-500/15 border-emerald-400/60"
+          : "bg-red-500/15 border-red-400/60";
+        const badgeHtml = isPresent
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">✅ PRESENTE</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-red-500/25 text-red-200 border border-red-400/40">❌ AUSENTE</span>';
+        const btnPresentCls = isPresent
+          ? "bg-emerald-500 text-slate-950 font-extrabold shadow"
+          : "bg-white/10 text-slate-300 hover:bg-emerald-500/25 hover:text-emerald-200 font-semibold";
+        const btnAbsentCls = !isPresent
+          ? "bg-red-500 text-white font-extrabold shadow"
+          : "bg-white/10 text-slate-300 hover:bg-red-500/25 hover:text-red-200 font-semibold";
+
+        return `
+          <div class="rounded-2xl border p-3 transition-all ${cardStyle}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold text-amber-300 uppercase">Ganador #${idx + 1}</span>
+              ${badgeHtml}
+            </div>
+            <div class="text-sm font-extrabold text-white leading-snug mt-1">${escapeHtml(w.nombre)}</div>
+            <div class="text-[11px] text-blue-100/80 mb-2.5">${escapeHtml(w.area)} · ***${String(w.cedula || "").slice(-4)}</div>
+            <div class="raffle-card-controls grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="setPendingWinnerStatus(${idx}, 'CONFIRMADO')"
+                class="py-1.5 px-2 rounded-lg text-[11px] transition ${btnPresentCls}">
+                ✅ Presente
+              </button>
+              <button type="button" onclick="setPendingWinnerStatus(${idx}, 'AUSENTE')"
+                class="py-1.5 px-2 rounded-lg text-[11px] transition ${btnAbsentCls}">
+                ❌ Ausente
+              </button>
+            </div>
+          </div>`;
+      }).join("");
+
+      updateMultiWinnerSummary();
+    }
+
+    function setPendingWinnerStatus(idx, estado) {
+      if (!APP.pendingWinners[idx]) return;
+      APP.pendingWinners[idx].estado = estado;
+      renderMultiWinnerCards();
+    }
+
+    function setAllPendingWinnersStatus(estado) {
+      APP.pendingWinners.forEach(w => { w.estado = estado; });
+      renderMultiWinnerCards();
+    }
+
+    function updateMultiWinnerSummary() {
+      const okCount = APP.pendingWinners.filter(w => w.estado !== "AUSENTE").length;
+      const absCount = APP.pendingWinners.filter(w => w.estado === "AUSENTE").length;
+
+      document.getElementById("raffle-count-ok").textContent = okCount;
+      document.getElementById("raffle-count-abs").textContent = absCount;
+
+      const btnSave = document.getElementById("btn-save-multi");
+      const btnRedraw = document.getElementById("btn-save-and-redraw");
+
+      if (okCount > 0 && absCount > 0) {
+        btnSave.textContent = `💾 Guardar Acta (${okCount} Confirmados · ${absCount} Ausentes)`;
+      } else if (okCount > 0) {
+        btnSave.textContent = `✅ Confirmar ${okCount} Ganador(es) en Acta`;
+      } else {
+        btnSave.textContent = `↩️ Registrar ${absCount} Ausente(s) en Acta`;
+      }
+
+      if (absCount > 0) {
+        btnRedraw.textContent = `🔄 Guardar Acta y Re-sortear solo ${absCount} Ausente${absCount === 1 ? "" : "s"}`;
+        btnRedraw.classList.remove("hidden");
+      } else {
+        btnRedraw.classList.add("hidden");
+      }
+    }
+
+    function registrarLoteRifaAsync_(lista, ronda, estado) {
+      return new Promise((resolve, reject) => {
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res && res.success) resolve(res);
+            else reject(new Error((res && res.message) || "Error al guardar acta."));
+          })
+          .withFailureHandler((err) => reject(err))
+          .registrarGanadoresRifa(lista, ronda, estado, APP.staffPass);
+      });
     }
 
     function guardarResultadoRifa(estado) {
@@ -2925,6 +3068,7 @@
             showToast(res.message, estado === "CONFIRMADO" ? "success" : "warning");
             APP.pendingWinners = [];
             document.getElementById("raffle-actions").classList.add("hidden");
+            document.getElementById("raffle-multi-toolbar").classList.add("hidden");
             loadRaffleData();
           } else {
             showToast((res && res.message) || "Error al guardar.", "error");
@@ -2935,6 +3079,53 @@
           showToast("Error: " + err.message, "error");
         })
         .registrarGanadoresRifa(APP.pendingWinners, ronda, estado, APP.staffPass);
+    }
+
+    async function guardarResultadoRifaMixto(reSortearAusentes) {
+      if (!APP.pendingWinners.length) return;
+      const ronda = document.getElementById("raffle-round").value.trim() || "Ronda General";
+      const confirmados = APP.pendingWinners.filter(w => w.estado !== "AUSENTE");
+      const ausentes = APP.pendingWinners.filter(w => w.estado === "AUSENTE");
+
+      const btnSave = document.getElementById("btn-save-multi");
+      const btnRedraw = document.getElementById("btn-save-and-redraw");
+      btnSave.disabled = true;
+      btnRedraw.disabled = true;
+      setLoading(true, "Guardando acta individual en Google Sheets...");
+
+      try {
+        if (confirmados.length > 0) {
+          await registrarLoteRifaAsync_(confirmados, ronda, "CONFIRMADO");
+        }
+        if (ausentes.length > 0) {
+          await registrarLoteRifaAsync_(ausentes, ronda, "AUSENTE");
+        }
+
+        const partes = [];
+        if (confirmados.length > 0) partes.push(`${confirmados.length} confirmado(s)`);
+        if (ausentes.length > 0) partes.push(`${ausentes.length} ausente(s)`);
+        showToast(`Acta guardada: ${partes.join(" y ")}.`, confirmados.length > 0 ? "success" : "warning");
+
+        const ausentesCount = ausentes.length;
+        const ausentesCedulas = ausentes.map(a => a.cedula);
+        APP.pendingWinners = [];
+        document.getElementById("raffle-actions").classList.add("hidden");
+        document.getElementById("raffle-multi-toolbar").classList.add("hidden");
+        document.querySelectorAll(".raffle-card-controls").forEach(el => el.remove());
+
+        setLoading(false);
+        loadRaffleData(() => {
+          if (reSortearAusentes && ausentesCount > 0) {
+            iniciarSorteo(ausentesCount, ausentesCedulas);
+          }
+        });
+      } catch (err) {
+        setLoading(false);
+        showToast("Error al guardar acta: " + (err && err.message ? err.message : err), "error");
+      } finally {
+        btnSave.disabled = false;
+        btnRedraw.disabled = false;
+      }
     }
 
     function renderRaffleHistory() {
